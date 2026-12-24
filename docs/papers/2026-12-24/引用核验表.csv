@@ -1,0 +1,17 @@
+序号,类型,作者/机构,标题,来源标识,核验状态
+1,监管公示,国家医疗保障局,2026年国家医保药品目录调整申报材料（公示版）编码YPSW202600261：重组人白蛋白注射液（水稻）奥福民®,nhsa.gov.cn YPSW202600261,一手核验（2026-12-24 网页抓取）
+2,期刊,Niu J et al. / Gut 2025,Rice-derived recombinant human serum albumin as an alternative to human plasma for patients with decompensated liver cirrhosis: a randomised double-blind positive-controlled and non-inferiority trial,Gut. 2025;74(9):1476-1485,一手核验（经公示材料交叉确认卷期页码）
+3,期刊综述,PMC12727543,Recent progress in pig-to-human kidney xenotransplantation,PMC12727543（2025-12-10）,一手核验（271天/蛋白尿摘除/3KO+7KI+59 PERV/FDA扩至30余例）
+4,期刊,Lancet 2026,基因编辑猪肾作为过渡桥梁的活体试验（Mass General），患者82天后成功接受人源肾移植,Lancet 2026-09,二手转述（人民网/百科）——正式引用前须核对原文
+5,新闻,人民网,行进中国｜261天！一颗猪肾，为生命"搭桥"（西京医院6基因编辑猪肾；入选《科学》2025年度十大突破）,people.com.cn 2026-09-30,二手转述
+6,新闻,《科学》网站转述,猪肾移植存活最久患者重返肾透析（Tim Andrews 271天纪录细节）,中华网转述 2025-11-21,二手转述
+7,内部文档,YIMENGLAOSHI,BioIR项目战略与研究路线（含§2.1五种比较类型/§2.4两原则/§3.3三态/§9防泄漏设计/§16论文定位）,本地docx 2026-12-24,一手（设计文档，其事实声称另经本表1-3项核验）
+8,内部文档,YIMENGLAOSHI,BioIR跨物种基因通用表示与大模型架构蓝图 v1.0 + 首版JSON Schema草案,本地docx 2026-12-24,一手（v0.1 schema原样存于upstream/）
+9,代码仓库,YIMENGLAOSHI/bioir-spec,契约v0.2（9d37c98）/语用内核（d024dca）/G系规则（PR #2 e788a4e）/CI run#1与run#4,github.com/YIMENGLAOSHI/bioir-spec,一手核验（API复核远端SHA）
+10,代码仓库,YIMENGLAOSHI/score-universal-ir,docs/IR-SCHEMA-CONFORMANCE.md（4份draft 2020-12 schema/19条黄金向量/violates断言）,0f0879b,一手核验（本机克隆逐项比对）
+11,代码仓库,YIMENGLAOSHI/seam-audit,seam_audit/judge.py Params默认值 gap_min=4/jump_max=0.60/max_restart=0.45,8cf5850,一手核验（曾误判，经读定义处收回）
+12,规范,JSON Schema,draft 2020-12 specification：patternProperties为搜索语义,json-schema.org,一手核验（据此修复fullmatch缺陷）
+13,方法学模板,YIMENGLAOSHI/ctdna-modeling,纵向ctDNA定量可解释性边界：方法学审计与报告建议（体例模板/NOT_VERIFIED惯例）,docs/papers/2026-12-17,一手核验（结构对照）
+14,代码仓库,YIMENGLAOSHI/heng,衡语言：双内核真检11/11/盲登记10/10/smt全域核15/15,D:\github-music\heng,一手核验（自测复跑）
+15,领域资源,Quest for Orthologs,直系同源识别与评估资源（同源≠功能等价的领域背景）,questfororthologs.org,未核验（仅背景线索）
+16,领域文献,Nature Ecology & Evolution 2022,reconstruction of 624 ancestral eukaryotic genomes（祖先基因组重建实例）,路线图§15线索,未核验（仅背景线索）
