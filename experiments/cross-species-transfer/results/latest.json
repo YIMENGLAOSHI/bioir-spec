@@ -1,0 +1,236 @@
+{
+ "fixture_only": true,
+ "seed": 20261224,
+ "n_records": 240,
+ "n_families": 40,
+ "note": "合成 fixture，非真实生物学数据；数字不得脱离本戳引用",
+ "family_grouped": {
+  "split": {
+   "train_groups": 28,
+   "test_groups": 12,
+   "test_group_ids": [
+    "FAM003",
+    "FAM008",
+    "FAM011",
+    "FAM012",
+    "FAM014"
+   ]
+  },
+  "layers": [
+   {
+    "layer": "L1_sequence",
+    "features": [
+     "seq_sim"
+    ],
+    "n_test": 72,
+    "accuracy": 0.6389,
+    "error_transfer_rate": 0.4828,
+    "weights": [
+     4.1491
+    ],
+    "bias": -2.5971
+   },
+   {
+    "layer": "L2_homology",
+    "features": [
+     "homolog"
+    ],
+    "n_test": 72,
+    "accuracy": 0.625,
+    "error_transfer_rate": 0.0,
+    "weights": [
+     0.4054
+    ],
+    "bias": -0.4055
+   },
+   {
+    "layer": "L3_full_context",
+    "features": [
+     "seq_sim",
+     "homolog",
+     "expr_cons",
+     "regw_cons"
+    ],
+    "n_test": 72,
+    "accuracy": 0.75,
+    "error_transfer_rate": 0.3448,
+    "weights": [
+     4.5587,
+     0.2004,
+     2.1399,
+     2.7231
+    ],
+    "bias": -5.1363
+   }
+  ]
+ },
+ "branch_external": {
+  "Primate": {
+   "split": {
+    "train_groups": 26,
+    "test_groups": 14,
+    "held_branch": "Primate",
+    "test_size": 84
+   },
+   "layers": [
+    {
+     "layer": "L1_sequence",
+     "features": [
+      "seq_sim"
+     ],
+     "n_test": 84,
+     "accuracy": 0.4524,
+     "error_transfer_rate": 0.7111,
+     "weights": [
+      7.1847
+     ],
+     "bias": -3.9425
+    },
+    {
+     "layer": "L2_homology",
+     "features": [
+      "homolog"
+     ],
+     "n_test": 84,
+     "accuracy": 0.6071,
+     "error_transfer_rate": 0.7143,
+     "weights": [
+      0.8117
+     ],
+     "bias": -0.3417
+    },
+    {
+     "layer": "L3_full_context",
+     "features": [
+      "seq_sim",
+      "homolog",
+      "expr_cons",
+      "regw_cons"
+     ],
+     "n_test": 84,
+     "accuracy": 0.5357,
+     "error_transfer_rate": 0.6304,
+     "weights": [
+      7.0393,
+      0.493,
+      2.2751,
+      1.3991
+     ],
+     "bias": -5.6404
+    }
+   ]
+  },
+  "Murinae": {
+   "split": {
+    "train_groups": 27,
+    "test_groups": 13,
+    "held_branch": "Murinae",
+    "test_size": 78
+   },
+   "layers": [
+    {
+     "layer": "L1_sequence",
+     "features": [
+      "seq_sim"
+     ],
+     "n_test": 78,
+     "accuracy": 0.8974,
+     "error_transfer_rate": 0.0,
+     "weights": [
+      2.0303
+     ],
+     "bias": -1.4468
+    },
+    {
+     "layer": "L2_homology",
+     "features": [
+      "homolog"
+     ],
+     "n_test": 78,
+     "accuracy": 0.6282,
+     "error_transfer_rate": 0.0,
+     "weights": [
+      0.3006
+     ],
+     "bias": -0.3747
+    },
+    {
+     "layer": "L3_full_context",
+     "features": [
+      "seq_sim",
+      "homolog",
+      "expr_cons",
+      "regw_cons"
+     ],
+     "n_test": 78,
+     "accuracy": 0.7051,
+     "error_transfer_rate": 0.3636,
+     "weights": [
+      2.5775,
+      -0.0962,
+      3.0007,
+      3.8369
+     ],
+     "bias": -5.233
+    }
+   ]
+  },
+  "Danioninae": {
+   "split": {
+    "train_groups": 27,
+    "test_groups": 13,
+    "held_branch": "Danioninae",
+    "test_size": 78
+   },
+   "layers": [
+    {
+     "layer": "L1_sequence",
+     "features": [
+      "seq_sim"
+     ],
+     "n_test": 78,
+     "accuracy": 0.6795,
+     "error_transfer_rate": 0.1,
+     "weights": [
+      3.0695
+     ],
+     "bias": -2.3218
+    },
+    {
+     "layer": "L2_homology",
+     "features": [
+      "homolog"
+     ],
+     "n_test": 78,
+     "accuracy": 0.4744,
+     "error_transfer_rate": 0.0,
+     "weights": [
+      0.3184
+     ],
+     "bias": -0.6931
+    },
+    {
+     "layer": "L3_full_context",
+     "features": [
+      "seq_sim",
+      "homolog",
+      "expr_cons",
+      "regw_cons"
+     ],
+     "n_test": 78,
+     "accuracy": 0.7692,
+     "error_transfer_rate": 0.0,
+     "weights": [
+      3.2049,
+      0.0829,
+      2.0699,
+      2.5194
+     ],
+     "bias": -4.7035
+    }
+   ]
+  }
+ },
+ "delta_full_minus_sequence": 0.1111,
+ "delta_full_minus_homology": 0.125
+}

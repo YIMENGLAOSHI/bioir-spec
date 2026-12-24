@@ -18,7 +18,12 @@ ALLOW/DENY/ALLOW（license_gate）,§3.6,training/license_gate.py + sources.json
 3KO+7KI+59 PERV（=69处编辑）,§3.5表2,PMC12727543,编辑构成分解,GTKO/β4GalNT2/CMAH + CD46/CD55/EPCR/TBM/CD47/HO1/A20 + PERV-A/B/C
 6 基因 vs 69 处编辑,§3.5表2/讨论,人民网2026-09-30 + PMC12727543,两例存活时间并列,"6基因""69处"
 82 天（摘除到人源肾移植）,§3.5表2,人民网/百科（Lancet二手转述）,桥梁定位时间线,"82天"
-2.75 g/kg（糙米产量）,§6 NOT_VERIFIED,路线图文档引Oryzogen,未取得PNAS原文,NOT_VERIFIED登记/禁止引用
+2.75 g/kg（糙米产量）,§3.5表2,PNAS 108(47):19078-19083（2011）,一手摘要原文 "productivity rate of 2.75 g/kg brown rice","2.75 g/kg"（构成：回收率55.75±3.19%）
+10.58% TSP,§3.5表2（补充）,PNAS 108(47):19078-19083,OsrHSA占总可溶蛋白比例,"10.58%"
+240 记录/40 家族（fixture）,§6表3,experiments/cross-species-transfer/fixtures.py,python fixtures.py,记录数=240 家族数=40
+4/4 泄漏测试（含负向对照）,§6表3/附录A,experiments/cross-species-transfer/tests/test_leakage.py,pytest -q,"4 passed"（故意泄漏必须被LeakageError抓住）
+Δ(L3−L1)=+0.111,§6表3,experiments/cross-species-transfer/results/latest.json,python evaluate.py,"delta_full_minus_sequence"（fixture_only:true，不得越界引用）
+Δ(L3−L2)=+0.125,§6表3,experiments/cross-species-transfer/results/latest.json,python evaluate.py,"delta_full_minus_homology"（fixture_only:true）
 gap_min=4/jump_max=0.60/max_restart=0.45,§2.2/参考文献9,seam_audit/judge.py Params,读定义处dataclass默认值,字段默认值逐字一致
 Adapter( 11 次,§2.4参照,score-universal-ir/scoreir/adapters.py,正则计数,"Adapter("出现11次
 IRBundle 8字段/IRNode 10字段,§2.1参照,score-universal-ir/scoreir/model.py,与文档§2映射表逐项比对,字段名列表完全一致

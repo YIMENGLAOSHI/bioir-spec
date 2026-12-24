@@ -39,8 +39,11 @@ v0.3 校验器的 patternProperties 用了 `re.fullmatch`，而 JSON Schema 规�
   `license_gate.py` 实测 ALLOW/DENY/ALLOW 行为正确（synthetic/uniprot 放行、
   oma_orthologs 拒绝）；缺真实管线本体。注意 OMA 与 TCGA 都不可再分发，
   真实数据阶段必须"取数即用、不落训练集"或改用可再分发源。
-- 第 5–6 月（解释引擎与基线）：未开始。论文 1 的核心命题
-  （条件化背景信息是否胜过序列/同源基线）尚无代码。
+- 第 5–6 月（解释引擎与基线）：**骨架已建**——`experiments/cross-species-transfer/`：
+  防泄漏家族级切分 + 分支级外部留出（泄漏守卫含故意泄漏负向对照，4/4）、
+  L1/L2/L3 三层零依赖基线、机读结果带 `fixture_only:true` 戳。
+  论文 1 的核心命题（条件化背景信息是否胜过序列/同源基线）现在**有了可运行的提问机器**；
+  真实数据上是否有答案，仍待第 3–4 月的数据管线。
 - 第 7–8 月及以后：未开始，不假装开始。
 
 ## 训练试点的诚实边界（MODEL_CARD 已声明，此处确认）

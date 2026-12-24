@@ -58,3 +58,27 @@ jobs:
 
       - name: Selftest（含必须被拦住的负例）
         run: python3 tools/bioir_check.py selftest
+
+      - name: 实验骨架：泄漏守卫（含负向对照）与零依赖断言
+        run: |
+          python3 - <<'PY'
+          import ast, sys, pathlib
+          root = pathlib.Path("experiments/cross-species-transfer")
+          # 本目录内的互相导入（fixtures/splits/baselines...）不是第三方依赖
+          local = {p.stem for p in root.glob("*.py")}
+          std = {"argparse", "json", "os", "re", "sys", "__future__",
+                 "random", "hashlib", "pathlib"} | local
+          for f in root.glob("*.py"):
+              mods = set()
+              for n in ast.walk(ast.parse(f.read_text(encoding="utf-8"))):
+                  if isinstance(n, ast.Import):
+                      mods |= {a.name.split(".")[0] for a in n.names}
+                  elif isinstance(n, ast.ImportFrom) and n.module and n.level == 0:
+                      mods.add(n.module.split(".")[0])
+              extra = sorted(m for m in mods if m not in std)
+              if extra:
+                  sys.exit("%s 引入非标准库依赖: %s" % (f, extra))
+          print("OK 实验目录零依赖")
+          PY
+          # 测试本身也零依赖（unittest），不装 pytest —— run#8 的教训
+          python3 -m unittest discover -s experiments/cross-species-transfer/tests -p "test_*.py" -v
