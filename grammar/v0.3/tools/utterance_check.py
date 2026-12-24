@@ -136,7 +136,11 @@ class Validator:
                 matched = False
                 for pat, ps in pprops.items():
                     try:
-                        if re.fullmatch(pat, k):
+                        # JSON Schema 的 patternProperties 是**搜索语义**（unanchored），
+                        # 不是 fullmatch：`^x-` 应匹配任何 x- 前缀键。
+                        # 此前用 fullmatch 导致 "^x-" 只匹配字面 "x-"，
+                        # extensions 的所有扩展从未真正通过校验。
+                        if re.search(pat, k):
                             matched = True
                             errs.extend(self.validate(v, ps, "%s.%s" % (path, k), hint))
                             break
@@ -237,6 +241,70 @@ def semantic(data):
     subj = data.get("subject") if isinstance(data.get("subject"), dict) else {}
     if not subj.get("namespace") or not subj.get("provider_id"):
         errs.append(("$.subject", "K", "对象缺少 namespace/provider_id"))
+
+    # G：跨物种比较的三条纪律（路线图 §2.1 / §2.4 / §3.3，2026-12-24 增补）
+    # G1 显式申报制：跨物种比较必须声明比较类型。注意这是申报制不是语义侦测——
+    #    语言层无法证明某句话暗含跨物种比较，只能让"不申报"失去语法地位。
+    ext = data.get("extensions") if isinstance(data.get("extensions"), dict) else {}
+    xc = ext.get("x-comparison")
+    if xc is not None:
+        if not isinstance(xc, dict):
+            errs.append(("$.x-comparison", "G1", "x-comparison 必须是对象"))
+        else:
+            ct = xc.get("comparison_type")
+            if ct not in ("same_construct", "ortholog", "paralog", "allele", "ancestral"):
+                errs.append(("$.x-comparison.comparison_type", "G1",
+                             "比较类型必须是 same_construct/ortholog/paralog/allele/ancestral"
+                             " 之一，实际 %r" % (ct,)))
+            tt = xc.get("target_taxon_id")
+            if not tt:
+                errs.append(("$.x-comparison.target_taxon_id", "G1",
+                             "跨物种比较必须声明目标物种"))
+            elif subj.get("taxon_id") and tt == subj.get("taxon_id"):
+                errs.append(("$.x-comparison.target_taxon_id", "G1",
+                             "目标物种与 subject 相同：这不是跨物种比较，不应占用 x-comparison"))
+            kinds = xc.get("evidence_kinds", [])
+            if kinds is not None and not isinstance(kinds, list):
+                errs.append(("$.x-comparison.evidence_kinds", "G1",
+                             "evidence_kinds 必须是数组"))
+                kinds = []
+            if xc.get("equivalence_claimed") and not kinds:
+                errs.append(("$.x-comparison.evidence_kinds", "G2",
+                             "声称功能等价/可迁移必须列出证据类型"
+                             "（§2.4：等价是需要检验的假设，不是自动赋值）"))
+            # G2 同源 ≠ 功能等价：只有同源/序列相似性证据时，禁止判定等价
+            if xc.get("equivalence_claimed") and ct in ("ortholog", "paralog") \
+                    and kinds and set(kinds) <= {"sequence_similarity", "orthology"}:
+                errs.append(("$.x-comparison.evidence_kinds", "G2",
+                             "仅有同源/序列相似性证据不得判定功能等价（§2.4）——"
+                             "需表达、调控网络、生化活性、表型或干预层面的独立证据"))
+
+    # G3 对象认识状态：观测 / 推断 / 模拟必须三选一并自洽（§3.3、§14）
+    xo = ext.get("x-object-status")
+    if xo is not None:
+        if not isinstance(xo, dict):
+            errs.append(("$.x-object-status", "G3", "x-object-status 必须是对象"))
+        else:
+            st = xo.get("status")
+            if st not in ("observed", "inferred", "simulated"):
+                errs.append(("$.x-object-status.status", "G3",
+                             "status 必须是 observed/inferred/simulated 之一，实际 %r" % (st,)))
+            else:
+                if st == "simulated":
+                    if not xo.get("method") or not xo.get("code_version"):
+                        errs.append(("$.x-object-status", "G3",
+                                     "simulated 必须提供 method 与 code_version"
+                                     "（§14：模拟对象不是历史事实，必须可复现）"))
+                    if ev.get("level") == "externally_validated":
+                        errs.append(("$.evidential.level", "G3",
+                                     "模拟对象不得挂 externally_validated 证据（§8.4：模拟不能替代实验）"))
+                    if data.get("illocution") == "commit":
+                        errs.append(("$.illocution", "G3",
+                                     "不得基于模拟对象做出承诺"))
+                if st == "observed" and ev.get("access") not in ("observed", "measured"):
+                    errs.append(("$.evidential.access", "G3",
+                                 "对象标记为 observed，但取证方式 %r 不是直接/仪器观测"
+                                 % (ev.get("access"),)))
 
     return errs
 
