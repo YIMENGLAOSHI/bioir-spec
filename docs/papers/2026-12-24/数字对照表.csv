@@ -1,0 +1,24 @@
+关键数字,出现位置,来源文件,核验路径,机器可检模式
+5 个放行通道,§3.1/摘要/§5,D:\github-music\_neg_bioir.py 运行记录,对 v0.1 schema 逐项注入,"放过"出现且无错误输出
+16/16 黄金向量,§3.2/摘要/附录A,conformance/vectors.json + tools/bioir_check.py,python tools/bioir_check.py selftest,"SUMMARY 16/16"
+32/32 语用向量,§3.4/摘要/附录A,grammar/v0.3/conformance/vectors.json + utterance_check.py,python grammar/v0.3/tools/utterance_check.py selftest,"SUMMARY 32/32"
+7 处加固全部承重,§3.2/§3.4,变异测试（对解析后schema与语义层做单点变异）,H1/H2/H3/H4/H4b/H5/S1 各自关闭后对应负例失效,退出码1且FAIL列表含预期向量id
+3 条G系规则,§3.4/§5建议1-3,grammar/v0.3/tools/utterance_check.py semantic(),G1/G2/G3标签,向量violates字段与规则标签匹配
+21 -> 32（向量增量）,§3.4,git d024dca..3c6a800 vectors.json,git diff 行数,新增11条（3正8负）
+patternProperties fullmatch缺陷,§3.3,grammar/v0.3/tools/utterance_check.py（修复前137-146行）,错误路径 $.extensions.x-comparison,"re.fullmatch(pat, k)"改"re.search"
+1.0000（每类n=10）,§3.6/§4.3/建议6,training/results/metrics.json,"accuracy":1.0,per_class五类各support=10
+5 passed（管线测试）,§3.6/附录A,training/tests/test_pipeline.py,pytest -q,"5 passed"
+190/50（训练/验证条数）,§3.6,training/run_manifest.json,train.rows=190,记录rows=50
+ALLOW/DENY/ALLOW（license_gate）,§3.6,training/license_gate.py + sources.json,三源实测,synthetic=0/uniprot=0/oma_orthologs=1
+国药准字S20250039,§3.5表2/nhsa.gov.cn公示材料,批准文号字段,逐项比对,字面一致
+2025-07（上市时间，月级）,§3.5表2/NOT_VERIFIED,nhsa.gov.cn,"中国大陆首次上市时间"=2025-07,文档称2025-07-18精确到日->降级为月级
+99.9999%（纯度）,§3.5表2,nhsa.gov.cn质量标准表,公示载99.9999%,文档">99%"表述偏保守
+271 天,§3.5表2,PMC12727543,猪肾功能期天数,"271 days" OR "271天"
+261 天,§3.5表2,人民网2026-09-30,西京医院6基因编辑猪肾工作天数,"261天"
+3KO+7KI+59 PERV（=69处编辑）,§3.5表2,PMC12727543,编辑构成分解,GTKO/β4GalNT2/CMAH + CD46/CD55/EPCR/TBM/CD47/HO1/A20 + PERV-A/B/C
+6 基因 vs 69 处编辑,§3.5表2/讨论,人民网2026-09-30 + PMC12727543,两例存活时间并列,"6基因""69处"
+82 天（摘除到人源肾移植）,§3.5表2,人民网/百科（Lancet二手转述）,桥梁定位时间线,"82天"
+2.75 g/kg（糙米产量）,§6 NOT_VERIFIED,路线图文档引Oryzogen,未取得PNAS原文,NOT_VERIFIED登记/禁止引用
+gap_min=4/jump_max=0.60/max_restart=0.45,§2.2/参考文献9,seam_audit/judge.py Params,读定义处dataclass默认值,字段默认值逐字一致
+Adapter( 11 次,§2.4参照,score-universal-ir/scoreir/adapters.py,正则计数,"Adapter("出现11次
+IRBundle 8字段/IRNode 10字段,§2.1参照,score-universal-ir/scoreir/model.py,与文档§2映射表逐项比对,字段名列表完全一致
