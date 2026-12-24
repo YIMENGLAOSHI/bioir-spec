@@ -79,4 +79,4 @@ jobs:
           print("OK 实验目录零依赖")
           PY
           # 测试本身也零依赖（unittest），不装 pytest —— run#8 的教训
-          python3 -m unittest discover -s experiments/cross-species-transfer -p "test_*.py" -v
+          python3 -m unittest discover -s experiments/cross-species-transfer/tests -p "test_*.py" -v
