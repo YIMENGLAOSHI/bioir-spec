@@ -1,0 +1,23 @@
+{
+  "pipeline": "bioir-training/0.1",
+  "as_of": "2026-12-24T00:00:00Z",
+  "seed": 20261224,
+  "python": "3.12.16",
+  "records_total": 240,
+  "records_kept": 240,
+  "records_denied": 0,
+  "denied": [],
+  "train": {
+    "path": "data/utterances.train.jsonl",
+    "rows": 190,
+    "sha256": "5f0884164d8c145ad589053a63f57565e1e5491d2064e228df19f11c8c4f1a1d"
+  },
+  "val": {
+    "path": "data/utterances.val.jsonl",
+    "rows": 50,
+    "sha256": "61493d5cb29df5e021fc511fe383a72311f39f2b03b99a7fad0659247154e217"
+  },
+  "license_gate": "default-deny",
+  "grammar": "bioir-utterance v0.3",
+  "note": "合成数据试点；不代表真实生物学，也不构成大规模训练。"
+}
