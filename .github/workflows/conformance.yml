@@ -78,5 +78,5 @@ jobs:
                   sys.exit("%s 引入非标准库依赖: %s" % (f, extra))
           print("OK 实验目录零依赖")
           PY
-          python3 -m unittest discover -s experiments/cross-species-transfer -p "test_*.py" 2>/dev/null || \
-            python3 -m pytest experiments/cross-species-transfer/tests -q
+          # 测试本身也零依赖（unittest），不装 pytest —— run#8 的教训
+          python3 -m unittest discover -s experiments/cross-species-transfer -p "test_*.py" -v
