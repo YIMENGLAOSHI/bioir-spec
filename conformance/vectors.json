@@ -1,0 +1,1210 @@
+[
+ {
+  "id": "v02-alb-rice-approved",
+  "expect": "valid",
+  "note": "文档示例 A 的 v0.2 合规形态",
+  "instance": {
+   "irVersion": "0.2.0",
+   "profile": "plain",
+   "anchor_model": {
+    "species": "Homo sapiens",
+    "assembly": "GRCh38.p14",
+    "gene_symbol": "ALB",
+    "anchor_db": [
+     "UniProt:P02768",
+     "ClinVar",
+     "HPA"
+    ]
+   },
+   "target_function": {
+    "level": "single_molecule",
+    "name": "Recombinant Human Serum Albumin (OsrHSA)",
+    "glycan_required": false,
+    "disulfide_bonds": 17
+   },
+   "chassis_adapter": {
+    "chassis_species": "Oryza sativa",
+    "chassis_type": "plant_seed",
+    "edits_required": [
+     "codon_optimization_rice",
+     "endosperm_specific_promoter",
+     "signal_peptide_protein_body"
+    ],
+    "risks": [
+     "residual_plant_host_protein_allergen"
+    ],
+    "alternatives": [
+     "Pichia_pastoris_yeast",
+     "CHO_mammalian_cell"
+    ]
+   },
+   "regulatory_context": {
+    "tissue_or_cell": "rice endosperm protein bodies",
+    "promoter_or_grn": "endosperm-specific storage protein promoter",
+    "ptm_notes": "Native human ALB lacks N-glycosylation; plant glycan mismatch is bypassed for this target."
+   },
+   "provenance": {
+    "sources": [
+     "NMPA S20250039 (2025-07-18)",
+     "Gut 2025 OsrHSA non-inferiority RCT"
+    ],
+    "sha256": "53593cbb9656d026e56949cfc4963d1805cd38d395497a985419df16ef5146c1",
+    "createdAt": "2026-12-24T00:00:00Z"
+   },
+   "confidence": 0.95,
+   "kill_criteria": [
+    {
+     "id": "K1_PURITY",
+     "condition": "host rice protein impurity > 1% or fails endotoxin spec",
+     "action": "halt"
+    },
+    {
+     "id": "K2_GLYCAN_SWAP",
+     "condition": "target requires human complex N-glycan",
+     "action": "fallback_chassis"
+    }
+   ],
+   "release_scope": "approved_drug",
+   "evidence": {
+    "level": "approved",
+    "sources": [
+     "NMPA approval record S20250039",
+     "Gut 2025 multicentre RCT"
+    ],
+    "baseline_ref": "human plasma albumin comparator arm"
+   }
+  }
+ },
+ {
+  "id": "v02-pig-kidney-trial",
+  "expect": "valid",
+  "note": "文档示例 B 的 v0.2 合规形态",
+  "instance": {
+   "irVersion": "0.2.0",
+   "profile": "enhanced",
+   "anchor_model": {
+    "species": "Homo sapiens",
+    "assembly": "GRCh38.p14",
+    "gene_symbol": "MULTI_ORGAN_RENAL_PROGRAM",
+    "anchor_db": [
+     "Human_Cell_Atlas",
+     "ENCODE",
+     "UBERON:0002113"
+    ]
+   },
+   "target_function": {
+    "level": "whole_organ",
+    "name": "Renal filtration and microvascular perfusion",
+    "glycan_required": true
+   },
+   "chassis_adapter": {
+    "chassis_species": "Sus scrofa",
+    "chassis_type": "edited_mammal_organ",
+    "edits_required": [
+     "KO:GGTA1",
+     "KO:CMAH",
+     "KO:B4GALNT2",
+     "KI_human:CD46,CD55,THBD,PROCR,CD47,TNFAIP3,HMOX1",
+     "PERV_inactivation"
+    ],
+    "risks": [
+     "chronic_antibody_mediated_rejection",
+     "thrombotic_microangiopathy_coagulation_mismatch"
+    ],
+    "alternatives": [
+     "hemodialysis_mechanical_device",
+     "human_allograft_waitlist"
+    ]
+   },
+   "regulatory_context": {
+    "tissue_or_cell": "porcine renal vascular endothelium and podocytes",
+    "promoter_or_grn": "endothelial-specific human thrombomodulin expression",
+    "ptm_notes": "3KO removes alpha-Gal/Neu5Gc/Sd(a); endothelial compatibility remains the bottleneck."
+   },
+   "provenance": {
+    "sources": [
+     "PMC12727543 (2025) 69-edit kidney 271-day survival",
+     "Frontiers in Immunology 2026 xenotransplant review"
+    ],
+    "sha256": "559cf483f6b2ec13bed4b764a45064884140a9651541853449e17ea43933ca38",
+    "createdAt": "2026-12-24T00:00:00Z"
+   },
+   "confidence": 0.72,
+   "kill_criteria": [
+    {
+     "id": "K1_HAR",
+     "condition": "hyperacute rejection or uncontrolled complement within 72h",
+     "action": "halt"
+    },
+    {
+     "id": "K3_LONG_TERM",
+     "condition": "progressive proteinuria or TMA unresponsive to therapy",
+     "action": "downgrade_scope"
+    }
+   ],
+   "release_scope": "clinical_trial",
+   "evidence": {
+    "level": "trial",
+    "sources": [
+     "PMC12727543 case record"
+    ],
+    "baseline_ref": "deceased-donor transplant survival"
+   }
+  }
+ },
+ {
+  "id": "h1-unknown-field",
+  "expect": "invalid",
+  "violates": "H1",
+  "note": "v0.1 实测放过凭空字段",
+  "instance": {
+   "irVersion": "0.2.0",
+   "profile": "plain",
+   "anchor_model": {
+    "species": "Homo sapiens",
+    "assembly": "GRCh38.p14",
+    "gene_symbol": "ALB",
+    "anchor_db": [
+     "UniProt:P02768",
+     "ClinVar",
+     "HPA"
+    ]
+   },
+   "target_function": {
+    "level": "single_molecule",
+    "name": "Recombinant Human Serum Albumin (OsrHSA)",
+    "glycan_required": false,
+    "disulfide_bonds": 17
+   },
+   "chassis_adapter": {
+    "chassis_species": "Oryza sativa",
+    "chassis_type": "plant_seed",
+    "edits_required": [
+     "codon_optimization_rice",
+     "endosperm_specific_promoter",
+     "signal_peptide_protein_body"
+    ],
+    "risks": [
+     "residual_plant_host_protein_allergen"
+    ],
+    "alternatives": [
+     "Pichia_pastoris_yeast",
+     "CHO_mammalian_cell"
+    ]
+   },
+   "regulatory_context": {
+    "tissue_or_cell": "rice endosperm protein bodies",
+    "promoter_or_grn": "endosperm-specific storage protein promoter",
+    "ptm_notes": "Native human ALB lacks N-glycosylation; plant glycan mismatch is bypassed for this target."
+   },
+   "provenance": {
+    "sources": [
+     "NMPA S20250039 (2025-07-18)",
+     "Gut 2025 OsrHSA non-inferiority RCT"
+    ],
+    "sha256": "53593cbb9656d026e56949cfc4963d1805cd38d395497a985419df16ef5146c1",
+    "createdAt": "2026-12-24T00:00:00Z"
+   },
+   "confidence": 0.95,
+   "kill_criteria": [
+    {
+     "id": "K1_PURITY",
+     "condition": "host rice protein impurity > 1% or fails endotoxin spec",
+     "action": "halt"
+    },
+    {
+     "id": "K2_GLYCAN_SWAP",
+     "condition": "target requires human complex N-glycan",
+     "action": "fallback_chassis"
+    }
+   ],
+   "release_scope": "approved_drug",
+   "evidence": {
+    "level": "approved",
+    "sources": [
+     "NMPA approval record S20250039",
+     "Gut 2025 multicentre RCT"
+    ],
+    "baseline_ref": "human plasma albumin comparator arm"
+   },
+   "made_up_field": {
+    "whatever": 1
+   }
+  }
+ },
+ {
+  "id": "h2-sha-nonhex",
+  "expect": "invalid",
+  "violates": "H2",
+  "note": "64 个 'z' 在 v0.1 通过（只有 minLength）",
+  "instance": {
+   "irVersion": "0.2.0",
+   "profile": "plain",
+   "anchor_model": {
+    "species": "Homo sapiens",
+    "assembly": "GRCh38.p14",
+    "gene_symbol": "ALB",
+    "anchor_db": [
+     "UniProt:P02768",
+     "ClinVar",
+     "HPA"
+    ]
+   },
+   "target_function": {
+    "level": "single_molecule",
+    "name": "Recombinant Human Serum Albumin (OsrHSA)",
+    "glycan_required": false,
+    "disulfide_bonds": 17
+   },
+   "chassis_adapter": {
+    "chassis_species": "Oryza sativa",
+    "chassis_type": "plant_seed",
+    "edits_required": [
+     "codon_optimization_rice",
+     "endosperm_specific_promoter",
+     "signal_peptide_protein_body"
+    ],
+    "risks": [
+     "residual_plant_host_protein_allergen"
+    ],
+    "alternatives": [
+     "Pichia_pastoris_yeast",
+     "CHO_mammalian_cell"
+    ]
+   },
+   "regulatory_context": {
+    "tissue_or_cell": "rice endosperm protein bodies",
+    "promoter_or_grn": "endosperm-specific storage protein promoter",
+    "ptm_notes": "Native human ALB lacks N-glycosylation; plant glycan mismatch is bypassed for this target."
+   },
+   "provenance": {
+    "sources": [
+     "NMPA S20250039 (2025-07-18)",
+     "Gut 2025 OsrHSA non-inferiority RCT"
+    ],
+    "sha256": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+    "createdAt": "2026-12-24T00:00:00Z"
+   },
+   "confidence": 0.95,
+   "kill_criteria": [
+    {
+     "id": "K1_PURITY",
+     "condition": "host rice protein impurity > 1% or fails endotoxin spec",
+     "action": "halt"
+    },
+    {
+     "id": "K2_GLYCAN_SWAP",
+     "condition": "target requires human complex N-glycan",
+     "action": "fallback_chassis"
+    }
+   ],
+   "release_scope": "approved_drug",
+   "evidence": {
+    "level": "approved",
+    "sources": [
+     "NMPA approval record S20250039",
+     "Gut 2025 multicentre RCT"
+    ],
+    "baseline_ref": "human plasma albumin comparator arm"
+   }
+  }
+ },
+ {
+  "id": "h2-sha-allzero",
+  "expect": "invalid",
+  "violates": "H2",
+  "note": "全 0 占位哈希被 pattern 的负向前瞻拒掉",
+  "instance": {
+   "irVersion": "0.2.0",
+   "profile": "plain",
+   "anchor_model": {
+    "species": "Homo sapiens",
+    "assembly": "GRCh38.p14",
+    "gene_symbol": "ALB",
+    "anchor_db": [
+     "UniProt:P02768",
+     "ClinVar",
+     "HPA"
+    ]
+   },
+   "target_function": {
+    "level": "single_molecule",
+    "name": "Recombinant Human Serum Albumin (OsrHSA)",
+    "glycan_required": false,
+    "disulfide_bonds": 17
+   },
+   "chassis_adapter": {
+    "chassis_species": "Oryza sativa",
+    "chassis_type": "plant_seed",
+    "edits_required": [
+     "codon_optimization_rice",
+     "endosperm_specific_promoter",
+     "signal_peptide_protein_body"
+    ],
+    "risks": [
+     "residual_plant_host_protein_allergen"
+    ],
+    "alternatives": [
+     "Pichia_pastoris_yeast",
+     "CHO_mammalian_cell"
+    ]
+   },
+   "regulatory_context": {
+    "tissue_or_cell": "rice endosperm protein bodies",
+    "promoter_or_grn": "endosperm-specific storage protein promoter",
+    "ptm_notes": "Native human ALB lacks N-glycosylation; plant glycan mismatch is bypassed for this target."
+   },
+   "provenance": {
+    "sources": [
+     "NMPA S20250039 (2025-07-18)",
+     "Gut 2025 OsrHSA non-inferiority RCT"
+    ],
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "createdAt": "2026-12-24T00:00:00Z"
+   },
+   "confidence": 0.95,
+   "kill_criteria": [
+    {
+     "id": "K1_PURITY",
+     "condition": "host rice protein impurity > 1% or fails endotoxin spec",
+     "action": "halt"
+    },
+    {
+     "id": "K2_GLYCAN_SWAP",
+     "condition": "target requires human complex N-glycan",
+     "action": "fallback_chassis"
+    }
+   ],
+   "release_scope": "approved_drug",
+   "evidence": {
+    "level": "approved",
+    "sources": [
+     "NMPA approval record S20250039",
+     "Gut 2025 multicentre RCT"
+    ],
+    "baseline_ref": "human plasma albumin comparator arm"
+   }
+  }
+ },
+ {
+  "id": "h3-createdat-freeform",
+  "expect": "invalid",
+  "violates": "H3",
+  "note": "v0.1 允许 createdAt='yesterday'",
+  "instance": {
+   "irVersion": "0.2.0",
+   "profile": "plain",
+   "anchor_model": {
+    "species": "Homo sapiens",
+    "assembly": "GRCh38.p14",
+    "gene_symbol": "ALB",
+    "anchor_db": [
+     "UniProt:P02768",
+     "ClinVar",
+     "HPA"
+    ]
+   },
+   "target_function": {
+    "level": "single_molecule",
+    "name": "Recombinant Human Serum Albumin (OsrHSA)",
+    "glycan_required": false,
+    "disulfide_bonds": 17
+   },
+   "chassis_adapter": {
+    "chassis_species": "Oryza sativa",
+    "chassis_type": "plant_seed",
+    "edits_required": [
+     "codon_optimization_rice",
+     "endosperm_specific_promoter",
+     "signal_peptide_protein_body"
+    ],
+    "risks": [
+     "residual_plant_host_protein_allergen"
+    ],
+    "alternatives": [
+     "Pichia_pastoris_yeast",
+     "CHO_mammalian_cell"
+    ]
+   },
+   "regulatory_context": {
+    "tissue_or_cell": "rice endosperm protein bodies",
+    "promoter_or_grn": "endosperm-specific storage protein promoter",
+    "ptm_notes": "Native human ALB lacks N-glycosylation; plant glycan mismatch is bypassed for this target."
+   },
+   "provenance": {
+    "sources": [
+     "NMPA S20250039 (2025-07-18)",
+     "Gut 2025 OsrHSA non-inferiority RCT"
+    ],
+    "sha256": "53593cbb9656d026e56949cfc4963d1805cd38d395497a985419df16ef5146c1",
+    "createdAt": "yesterday"
+   },
+   "confidence": 0.95,
+   "kill_criteria": [
+    {
+     "id": "K1_PURITY",
+     "condition": "host rice protein impurity > 1% or fails endotoxin spec",
+     "action": "halt"
+    },
+    {
+     "id": "K2_GLYCAN_SWAP",
+     "condition": "target requires human complex N-glycan",
+     "action": "fallback_chassis"
+    }
+   ],
+   "release_scope": "approved_drug",
+   "evidence": {
+    "level": "approved",
+    "sources": [
+     "NMPA approval record S20250039",
+     "Gut 2025 multicentre RCT"
+    ],
+    "baseline_ref": "human plasma albumin comparator arm"
+   }
+  }
+ },
+ {
+  "id": "h4-approved-without-evidence",
+  "expect": "invalid",
+  "violates": "H4",
+  "note": "声称已获批却不带任何证据块",
+  "instance": {
+   "irVersion": "0.2.0",
+   "profile": "plain",
+   "anchor_model": {
+    "species": "Homo sapiens",
+    "assembly": "GRCh38.p14",
+    "gene_symbol": "ALB",
+    "anchor_db": [
+     "UniProt:P02768",
+     "ClinVar",
+     "HPA"
+    ]
+   },
+   "target_function": {
+    "level": "single_molecule",
+    "name": "Recombinant Human Serum Albumin (OsrHSA)",
+    "glycan_required": false,
+    "disulfide_bonds": 17
+   },
+   "chassis_adapter": {
+    "chassis_species": "Oryza sativa",
+    "chassis_type": "plant_seed",
+    "edits_required": [
+     "codon_optimization_rice",
+     "endosperm_specific_promoter",
+     "signal_peptide_protein_body"
+    ],
+    "risks": [
+     "residual_plant_host_protein_allergen"
+    ],
+    "alternatives": [
+     "Pichia_pastoris_yeast",
+     "CHO_mammalian_cell"
+    ]
+   },
+   "regulatory_context": {
+    "tissue_or_cell": "rice endosperm protein bodies",
+    "promoter_or_grn": "endosperm-specific storage protein promoter",
+    "ptm_notes": "Native human ALB lacks N-glycosylation; plant glycan mismatch is bypassed for this target."
+   },
+   "provenance": {
+    "sources": [
+     "NMPA S20250039 (2025-07-18)",
+     "Gut 2025 OsrHSA non-inferiority RCT"
+    ],
+    "sha256": "53593cbb9656d026e56949cfc4963d1805cd38d395497a985419df16ef5146c1",
+    "createdAt": "2026-12-24T00:00:00Z"
+   },
+   "confidence": 0.95,
+   "kill_criteria": [
+    {
+     "id": "K1_PURITY",
+     "condition": "host rice protein impurity > 1% or fails endotoxin spec",
+     "action": "halt"
+    },
+    {
+     "id": "K2_GLYCAN_SWAP",
+     "condition": "target requires human complex N-glycan",
+     "action": "fallback_chassis"
+    }
+   ],
+   "release_scope": "approved_drug"
+  }
+ },
+ {
+  "id": "h4-approved-tiny-confidence",
+  "expect": "invalid",
+  "violates": "H4",
+  "note": "v0.1 允许 approved_drug 配 confidence=0.05",
+  "instance": {
+   "irVersion": "0.2.0",
+   "profile": "plain",
+   "anchor_model": {
+    "species": "Homo sapiens",
+    "assembly": "GRCh38.p14",
+    "gene_symbol": "ALB",
+    "anchor_db": [
+     "UniProt:P02768",
+     "ClinVar",
+     "HPA"
+    ]
+   },
+   "target_function": {
+    "level": "single_molecule",
+    "name": "Recombinant Human Serum Albumin (OsrHSA)",
+    "glycan_required": false,
+    "disulfide_bonds": 17
+   },
+   "chassis_adapter": {
+    "chassis_species": "Oryza sativa",
+    "chassis_type": "plant_seed",
+    "edits_required": [
+     "codon_optimization_rice",
+     "endosperm_specific_promoter",
+     "signal_peptide_protein_body"
+    ],
+    "risks": [
+     "residual_plant_host_protein_allergen"
+    ],
+    "alternatives": [
+     "Pichia_pastoris_yeast",
+     "CHO_mammalian_cell"
+    ]
+   },
+   "regulatory_context": {
+    "tissue_or_cell": "rice endosperm protein bodies",
+    "promoter_or_grn": "endosperm-specific storage protein promoter",
+    "ptm_notes": "Native human ALB lacks N-glycosylation; plant glycan mismatch is bypassed for this target."
+   },
+   "provenance": {
+    "sources": [
+     "NMPA S20250039 (2025-07-18)",
+     "Gut 2025 OsrHSA non-inferiority RCT"
+    ],
+    "sha256": "53593cbb9656d026e56949cfc4963d1805cd38d395497a985419df16ef5146c1",
+    "createdAt": "2026-12-24T00:00:00Z"
+   },
+   "confidence": 0.05,
+   "kill_criteria": [
+    {
+     "id": "K1_PURITY",
+     "condition": "host rice protein impurity > 1% or fails endotoxin spec",
+     "action": "halt"
+    },
+    {
+     "id": "K2_GLYCAN_SWAP",
+     "condition": "target requires human complex N-glycan",
+     "action": "fallback_chassis"
+    }
+   ],
+   "release_scope": "approved_drug",
+   "evidence": {
+    "level": "approved",
+    "sources": [
+     "NMPA approval record S20250039",
+     "Gut 2025 multicentre RCT"
+    ],
+    "baseline_ref": "human plasma albumin comparator arm"
+   }
+  }
+ },
+ {
+  "id": "h4-trial-without-evidence",
+  "expect": "invalid",
+  "violates": "H4",
+  "note": "clinical_trial 同样必须带 evidence",
+  "instance": {
+   "irVersion": "0.2.0",
+   "profile": "enhanced",
+   "anchor_model": {
+    "species": "Homo sapiens",
+    "assembly": "GRCh38.p14",
+    "gene_symbol": "MULTI_ORGAN_RENAL_PROGRAM",
+    "anchor_db": [
+     "Human_Cell_Atlas",
+     "ENCODE",
+     "UBERON:0002113"
+    ]
+   },
+   "target_function": {
+    "level": "whole_organ",
+    "name": "Renal filtration and microvascular perfusion",
+    "glycan_required": true
+   },
+   "chassis_adapter": {
+    "chassis_species": "Sus scrofa",
+    "chassis_type": "edited_mammal_organ",
+    "edits_required": [
+     "KO:GGTA1",
+     "KO:CMAH",
+     "KO:B4GALNT2",
+     "KI_human:CD46,CD55,THBD,PROCR,CD47,TNFAIP3,HMOX1",
+     "PERV_inactivation"
+    ],
+    "risks": [
+     "chronic_antibody_mediated_rejection",
+     "thrombotic_microangiopathy_coagulation_mismatch"
+    ],
+    "alternatives": [
+     "hemodialysis_mechanical_device",
+     "human_allograft_waitlist"
+    ]
+   },
+   "regulatory_context": {
+    "tissue_or_cell": "porcine renal vascular endothelium and podocytes",
+    "promoter_or_grn": "endothelial-specific human thrombomodulin expression",
+    "ptm_notes": "3KO removes alpha-Gal/Neu5Gc/Sd(a); endothelial compatibility remains the bottleneck."
+   },
+   "provenance": {
+    "sources": [
+     "PMC12727543 (2025) 69-edit kidney 271-day survival",
+     "Frontiers in Immunology 2026 xenotransplant review"
+    ],
+    "sha256": "559cf483f6b2ec13bed4b764a45064884140a9651541853449e17ea43933ca38",
+    "createdAt": "2026-12-24T00:00:00Z"
+   },
+   "confidence": 0.72,
+   "kill_criteria": [
+    {
+     "id": "K1_HAR",
+     "condition": "hyperacute rejection or uncontrolled complement within 72h",
+     "action": "halt"
+    },
+    {
+     "id": "K3_LONG_TERM",
+     "condition": "progressive proteinuria or TMA unresponsive to therapy",
+     "action": "downgrade_scope"
+    }
+   ],
+   "release_scope": "clinical_trial"
+  }
+ },
+ {
+  "id": "h5-organ-empty-risks",
+  "expect": "invalid",
+  "violates": "H5",
+  "note": "v0.1 允许 whole_organ 而 risks=[]",
+  "instance": {
+   "irVersion": "0.2.0",
+   "profile": "enhanced",
+   "anchor_model": {
+    "species": "Homo sapiens",
+    "assembly": "GRCh38.p14",
+    "gene_symbol": "MULTI_ORGAN_RENAL_PROGRAM",
+    "anchor_db": [
+     "Human_Cell_Atlas",
+     "ENCODE",
+     "UBERON:0002113"
+    ]
+   },
+   "target_function": {
+    "level": "whole_organ",
+    "name": "Renal filtration and microvascular perfusion",
+    "glycan_required": true
+   },
+   "chassis_adapter": {
+    "chassis_species": "Sus scrofa",
+    "chassis_type": "edited_mammal_organ",
+    "edits_required": [
+     "KO:GGTA1",
+     "KO:CMAH",
+     "KO:B4GALNT2",
+     "KI_human:CD46,CD55,THBD,PROCR,CD47,TNFAIP3,HMOX1",
+     "PERV_inactivation"
+    ],
+    "risks": [],
+    "alternatives": [
+     "hemodialysis_mechanical_device",
+     "human_allograft_waitlist"
+    ]
+   },
+   "regulatory_context": {
+    "tissue_or_cell": "porcine renal vascular endothelium and podocytes",
+    "promoter_or_grn": "endothelial-specific human thrombomodulin expression",
+    "ptm_notes": "3KO removes alpha-Gal/Neu5Gc/Sd(a); endothelial compatibility remains the bottleneck."
+   },
+   "provenance": {
+    "sources": [
+     "PMC12727543 (2025) 69-edit kidney 271-day survival",
+     "Frontiers in Immunology 2026 xenotransplant review"
+    ],
+    "sha256": "559cf483f6b2ec13bed4b764a45064884140a9651541853449e17ea43933ca38",
+    "createdAt": "2026-12-24T00:00:00Z"
+   },
+   "confidence": 0.72,
+   "kill_criteria": [
+    {
+     "id": "K1_HAR",
+     "condition": "hyperacute rejection or uncontrolled complement within 72h",
+     "action": "halt"
+    },
+    {
+     "id": "K3_LONG_TERM",
+     "condition": "progressive proteinuria or TMA unresponsive to therapy",
+     "action": "downgrade_scope"
+    }
+   ],
+   "release_scope": "clinical_trial",
+   "evidence": {
+    "level": "trial",
+    "sources": [
+     "PMC12727543 case record"
+    ],
+    "baseline_ref": "deceased-donor transplant survival"
+   }
+  }
+ },
+ {
+  "id": "h5-organ-single-kill",
+  "expect": "invalid",
+  "violates": "H5",
+  "note": "整器官只给一条 KILL 判据",
+  "instance": {
+   "irVersion": "0.2.0",
+   "profile": "enhanced",
+   "anchor_model": {
+    "species": "Homo sapiens",
+    "assembly": "GRCh38.p14",
+    "gene_symbol": "MULTI_ORGAN_RENAL_PROGRAM",
+    "anchor_db": [
+     "Human_Cell_Atlas",
+     "ENCODE",
+     "UBERON:0002113"
+    ]
+   },
+   "target_function": {
+    "level": "whole_organ",
+    "name": "Renal filtration and microvascular perfusion",
+    "glycan_required": true
+   },
+   "chassis_adapter": {
+    "chassis_species": "Sus scrofa",
+    "chassis_type": "edited_mammal_organ",
+    "edits_required": [
+     "KO:GGTA1",
+     "KO:CMAH",
+     "KO:B4GALNT2",
+     "KI_human:CD46,CD55,THBD,PROCR,CD47,TNFAIP3,HMOX1",
+     "PERV_inactivation"
+    ],
+    "risks": [
+     "chronic_antibody_mediated_rejection",
+     "thrombotic_microangiopathy_coagulation_mismatch"
+    ],
+    "alternatives": [
+     "hemodialysis_mechanical_device",
+     "human_allograft_waitlist"
+    ]
+   },
+   "regulatory_context": {
+    "tissue_or_cell": "porcine renal vascular endothelium and podocytes",
+    "promoter_or_grn": "endothelial-specific human thrombomodulin expression",
+    "ptm_notes": "3KO removes alpha-Gal/Neu5Gc/Sd(a); endothelial compatibility remains the bottleneck."
+   },
+   "provenance": {
+    "sources": [
+     "PMC12727543 (2025) 69-edit kidney 271-day survival",
+     "Frontiers in Immunology 2026 xenotransplant review"
+    ],
+    "sha256": "559cf483f6b2ec13bed4b764a45064884140a9651541853449e17ea43933ca38",
+    "createdAt": "2026-12-24T00:00:00Z"
+   },
+   "confidence": 0.72,
+   "kill_criteria": [
+    {
+     "id": "K1",
+     "condition": "hyperacute rejection within 72h",
+     "action": "halt"
+    }
+   ],
+   "release_scope": "clinical_trial",
+   "evidence": {
+    "level": "trial",
+    "sources": [
+     "PMC12727543 case record"
+    ],
+    "baseline_ref": "deceased-donor transplant survival"
+   }
+  }
+ },
+ {
+  "id": "h5-organ-claims-approved",
+  "expect": "invalid",
+  "violates": "H5",
+  "note": "整器官声称已获批（截至基线日不成立）",
+  "instance": {
+   "irVersion": "0.2.0",
+   "profile": "enhanced",
+   "anchor_model": {
+    "species": "Homo sapiens",
+    "assembly": "GRCh38.p14",
+    "gene_symbol": "MULTI_ORGAN_RENAL_PROGRAM",
+    "anchor_db": [
+     "Human_Cell_Atlas",
+     "ENCODE",
+     "UBERON:0002113"
+    ]
+   },
+   "target_function": {
+    "level": "whole_organ",
+    "name": "Renal filtration and microvascular perfusion",
+    "glycan_required": true
+   },
+   "chassis_adapter": {
+    "chassis_species": "Sus scrofa",
+    "chassis_type": "edited_mammal_organ",
+    "edits_required": [
+     "KO:GGTA1",
+     "KO:CMAH",
+     "KO:B4GALNT2",
+     "KI_human:CD46,CD55,THBD,PROCR,CD47,TNFAIP3,HMOX1",
+     "PERV_inactivation"
+    ],
+    "risks": [
+     "chronic_antibody_mediated_rejection",
+     "thrombotic_microangiopathy_coagulation_mismatch"
+    ],
+    "alternatives": [
+     "hemodialysis_mechanical_device",
+     "human_allograft_waitlist"
+    ]
+   },
+   "regulatory_context": {
+    "tissue_or_cell": "porcine renal vascular endothelium and podocytes",
+    "promoter_or_grn": "endothelial-specific human thrombomodulin expression",
+    "ptm_notes": "3KO removes alpha-Gal/Neu5Gc/Sd(a); endothelial compatibility remains the bottleneck."
+   },
+   "provenance": {
+    "sources": [
+     "PMC12727543 (2025) 69-edit kidney 271-day survival",
+     "Frontiers in Immunology 2026 xenotransplant review"
+    ],
+    "sha256": "559cf483f6b2ec13bed4b764a45064884140a9651541853449e17ea43933ca38",
+    "createdAt": "2026-12-24T00:00:00Z"
+   },
+   "confidence": 0.95,
+   "kill_criteria": [
+    {
+     "id": "K1_HAR",
+     "condition": "hyperacute rejection or uncontrolled complement within 72h",
+     "action": "halt"
+    },
+    {
+     "id": "K3_LONG_TERM",
+     "condition": "progressive proteinuria or TMA unresponsive to therapy",
+     "action": "downgrade_scope"
+    }
+   ],
+   "release_scope": "approved_drug",
+   "evidence": {
+    "level": "approved",
+    "sources": [
+     "no such approval"
+    ],
+    "baseline_ref": "x"
+   }
+  }
+ },
+ {
+  "id": "s1-duplicate-kill-id",
+  "expect": "invalid",
+  "violates": "S1",
+  "note": "结构层表达不了唯一性，语义层拦",
+  "instance": {
+   "irVersion": "0.2.0",
+   "profile": "plain",
+   "anchor_model": {
+    "species": "Homo sapiens",
+    "assembly": "GRCh38.p14",
+    "gene_symbol": "ALB",
+    "anchor_db": [
+     "UniProt:P02768",
+     "ClinVar",
+     "HPA"
+    ]
+   },
+   "target_function": {
+    "level": "single_molecule",
+    "name": "Recombinant Human Serum Albumin (OsrHSA)",
+    "glycan_required": false,
+    "disulfide_bonds": 17
+   },
+   "chassis_adapter": {
+    "chassis_species": "Oryza sativa",
+    "chassis_type": "plant_seed",
+    "edits_required": [
+     "codon_optimization_rice",
+     "endosperm_specific_promoter",
+     "signal_peptide_protein_body"
+    ],
+    "risks": [
+     "residual_plant_host_protein_allergen"
+    ],
+    "alternatives": [
+     "Pichia_pastoris_yeast",
+     "CHO_mammalian_cell"
+    ]
+   },
+   "regulatory_context": {
+    "tissue_or_cell": "rice endosperm protein bodies",
+    "promoter_or_grn": "endosperm-specific storage protein promoter",
+    "ptm_notes": "Native human ALB lacks N-glycosylation; plant glycan mismatch is bypassed for this target."
+   },
+   "provenance": {
+    "sources": [
+     "NMPA S20250039 (2025-07-18)",
+     "Gut 2025 OsrHSA non-inferiority RCT"
+    ],
+    "sha256": "53593cbb9656d026e56949cfc4963d1805cd38d395497a985419df16ef5146c1",
+    "createdAt": "2026-12-24T00:00:00Z"
+   },
+   "confidence": 0.95,
+   "kill_criteria": [
+    {
+     "id": "K1",
+     "condition": "impurity above one percent",
+     "action": "halt"
+    },
+    {
+     "id": "K1",
+     "condition": "glycan requirement appears",
+     "action": "fallback_chassis"
+    }
+   ],
+   "release_scope": "approved_drug",
+   "evidence": {
+    "level": "approved",
+    "sources": [
+     "NMPA approval record S20250039",
+     "Gut 2025 multicentre RCT"
+    ],
+    "baseline_ref": "human plasma albumin comparator arm"
+   }
+  }
+ },
+ {
+  "id": "s2-placeholder-condition",
+  "expect": "invalid",
+  "violates": "S2",
+  "note": "condition 写成 TODO",
+  "instance": {
+   "irVersion": "0.2.0",
+   "profile": "plain",
+   "anchor_model": {
+    "species": "Homo sapiens",
+    "assembly": "GRCh38.p14",
+    "gene_symbol": "ALB",
+    "anchor_db": [
+     "UniProt:P02768",
+     "ClinVar",
+     "HPA"
+    ]
+   },
+   "target_function": {
+    "level": "single_molecule",
+    "name": "Recombinant Human Serum Albumin (OsrHSA)",
+    "glycan_required": false,
+    "disulfide_bonds": 17
+   },
+   "chassis_adapter": {
+    "chassis_species": "Oryza sativa",
+    "chassis_type": "plant_seed",
+    "edits_required": [
+     "codon_optimization_rice",
+     "endosperm_specific_promoter",
+     "signal_peptide_protein_body"
+    ],
+    "risks": [
+     "residual_plant_host_protein_allergen"
+    ],
+    "alternatives": [
+     "Pichia_pastoris_yeast",
+     "CHO_mammalian_cell"
+    ]
+   },
+   "regulatory_context": {
+    "tissue_or_cell": "rice endosperm protein bodies",
+    "promoter_or_grn": "endosperm-specific storage protein promoter",
+    "ptm_notes": "Native human ALB lacks N-glycosylation; plant glycan mismatch is bypassed for this target."
+   },
+   "provenance": {
+    "sources": [
+     "NMPA S20250039 (2025-07-18)",
+     "Gut 2025 OsrHSA non-inferiority RCT"
+    ],
+    "sha256": "53593cbb9656d026e56949cfc4963d1805cd38d395497a985419df16ef5146c1",
+    "createdAt": "2026-12-24T00:00:00Z"
+   },
+   "confidence": 0.95,
+   "kill_criteria": [
+    {
+     "id": "K1",
+     "condition": "TODO",
+     "action": "halt"
+    }
+   ],
+   "release_scope": "approved_drug",
+   "evidence": {
+    "level": "approved",
+    "sources": [
+     "NMPA approval record S20250039",
+     "Gut 2025 multicentre RCT"
+    ],
+    "baseline_ref": "human plasma albumin comparator arm"
+   }
+  }
+ },
+ {
+  "id": "base-bad-profile-enum",
+  "expect": "invalid",
+  "violates": "BASE",
+  "instance": {
+   "irVersion": "0.2.0",
+   "profile": "super-detailed",
+   "anchor_model": {
+    "species": "Homo sapiens",
+    "assembly": "GRCh38.p14",
+    "gene_symbol": "ALB",
+    "anchor_db": [
+     "UniProt:P02768",
+     "ClinVar",
+     "HPA"
+    ]
+   },
+   "target_function": {
+    "level": "single_molecule",
+    "name": "Recombinant Human Serum Albumin (OsrHSA)",
+    "glycan_required": false,
+    "disulfide_bonds": 17
+   },
+   "chassis_adapter": {
+    "chassis_species": "Oryza sativa",
+    "chassis_type": "plant_seed",
+    "edits_required": [
+     "codon_optimization_rice",
+     "endosperm_specific_promoter",
+     "signal_peptide_protein_body"
+    ],
+    "risks": [
+     "residual_plant_host_protein_allergen"
+    ],
+    "alternatives": [
+     "Pichia_pastoris_yeast",
+     "CHO_mammalian_cell"
+    ]
+   },
+   "regulatory_context": {
+    "tissue_or_cell": "rice endosperm protein bodies",
+    "promoter_or_grn": "endosperm-specific storage protein promoter",
+    "ptm_notes": "Native human ALB lacks N-glycosylation; plant glycan mismatch is bypassed for this target."
+   },
+   "provenance": {
+    "sources": [
+     "NMPA S20250039 (2025-07-18)",
+     "Gut 2025 OsrHSA non-inferiority RCT"
+    ],
+    "sha256": "53593cbb9656d026e56949cfc4963d1805cd38d395497a985419df16ef5146c1",
+    "createdAt": "2026-12-24T00:00:00Z"
+   },
+   "confidence": 0.95,
+   "kill_criteria": [
+    {
+     "id": "K1_PURITY",
+     "condition": "host rice protein impurity > 1% or fails endotoxin spec",
+     "action": "halt"
+    },
+    {
+     "id": "K2_GLYCAN_SWAP",
+     "condition": "target requires human complex N-glycan",
+     "action": "fallback_chassis"
+    }
+   ],
+   "release_scope": "approved_drug",
+   "evidence": {
+    "level": "approved",
+    "sources": [
+     "NMPA approval record S20250039",
+     "Gut 2025 multicentre RCT"
+    ],
+    "baseline_ref": "human plasma albumin comparator arm"
+   }
+  }
+ },
+ {
+  "id": "base-confidence-over-one",
+  "expect": "invalid",
+  "violates": "BASE",
+  "instance": {
+   "irVersion": "0.2.0",
+   "profile": "plain",
+   "anchor_model": {
+    "species": "Homo sapiens",
+    "assembly": "GRCh38.p14",
+    "gene_symbol": "ALB",
+    "anchor_db": [
+     "UniProt:P02768",
+     "ClinVar",
+     "HPA"
+    ]
+   },
+   "target_function": {
+    "level": "single_molecule",
+    "name": "Recombinant Human Serum Albumin (OsrHSA)",
+    "glycan_required": false,
+    "disulfide_bonds": 17
+   },
+   "chassis_adapter": {
+    "chassis_species": "Oryza sativa",
+    "chassis_type": "plant_seed",
+    "edits_required": [
+     "codon_optimization_rice",
+     "endosperm_specific_promoter",
+     "signal_peptide_protein_body"
+    ],
+    "risks": [
+     "residual_plant_host_protein_allergen"
+    ],
+    "alternatives": [
+     "Pichia_pastoris_yeast",
+     "CHO_mammalian_cell"
+    ]
+   },
+   "regulatory_context": {
+    "tissue_or_cell": "rice endosperm protein bodies",
+    "promoter_or_grn": "endosperm-specific storage protein promoter",
+    "ptm_notes": "Native human ALB lacks N-glycosylation; plant glycan mismatch is bypassed for this target."
+   },
+   "provenance": {
+    "sources": [
+     "NMPA S20250039 (2025-07-18)",
+     "Gut 2025 OsrHSA non-inferiority RCT"
+    ],
+    "sha256": "53593cbb9656d026e56949cfc4963d1805cd38d395497a985419df16ef5146c1",
+    "createdAt": "2026-12-24T00:00:00Z"
+   },
+   "confidence": 1.4,
+   "kill_criteria": [
+    {
+     "id": "K1_PURITY",
+     "condition": "host rice protein impurity > 1% or fails endotoxin spec",
+     "action": "halt"
+    },
+    {
+     "id": "K2_GLYCAN_SWAP",
+     "condition": "target requires human complex N-glycan",
+     "action": "fallback_chassis"
+    }
+   ],
+   "release_scope": "approved_drug",
+   "evidence": {
+    "level": "approved",
+    "sources": [
+     "NMPA approval record S20250039",
+     "Gut 2025 multicentre RCT"
+    ],
+    "baseline_ref": "human plasma albumin comparator arm"
+   }
+  }
+ }
+]

@@ -1,0 +1,12 @@
+# 本仓的契约核心是 sha256 与字节级可复现（v0.2 的 H2/H3 就是干这个的）。
+# 开发机 Windows 的 core.autocrlf=true 会在 .py/.json 上刷
+# "LF will be replaced by CRLF"，而 CI 跑 ubuntu —— 这正是 genome-evolution-platform
+# 与 evidence-schema 两处红灯的同型病根（463 条清单里 334 个位置顺序不同那次）。
+# 因此显式关掉行尾转换，不让平台差异进入哈希域。
+* -text
+
+*.py    text eol=lf
+*.json  text eol=lf
+*.md    text eol=lf
+*.yml   text eol=lf
+LICENSE text eol=lf

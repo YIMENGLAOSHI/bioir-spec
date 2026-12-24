@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 变异测试/临时备份，绝不入库
+*.mutbak
+*.bak
+
+# 外部来源物（上游 docx / grok-workspace.zip 与其构建产物）不随仓分发
+vendor/
+grok-workspace/
+.vercel/
+screenshots/
+artifacts/searched_images/
+
+# 编辑器与系统噪声
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

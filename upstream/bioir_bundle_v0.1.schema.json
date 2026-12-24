@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:bioir:bundle.v0.1.schema.json",
+  "title": "BioIR Bundle v0.1",
+  "type": "object",
+  "required": [
+    "irVersion",
+    "profile",
+    "anchor_model",
+    "target_function",
+    "chassis_adapter",
+    "regulatory_context",
+    "provenance",
+    "confidence",
+    "kill_criteria",
+    "release_scope"
+  ],
+  "properties": {
+    "irVersion": { "type": "string", "const": "0.1.0" },
+    "profile": { "type": "string", "enum": ["plain", "enhanced"] },
+    "anchor_model": {
+      "type": "object",
+      "required": ["species", "assembly", "gene_symbol", "anchor_db"],
+      "properties": {
+        "species": { "type": "string" },
+        "assembly": { "type": "string" },
+        "gene_symbol": { "type": "string" },
+        "anchor_db": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "target_function": {
+      "type": "object",
+      "required": ["level", "name", "glycan_required"],
+      "properties": {
+        "level": {
+          "type": "string",
+          "enum": ["single_molecule", "humoral_factor", "partial_metabolic", "whole_organ"]
+        },
+        "name": { "type": "string" },
+        "glycan_required": { "type": "boolean" },
+        "disulfide_bonds": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "chassis_adapter": {
+      "type": "object",
+      "required": ["chassis_species", "chassis_type", "edits_required", "risks"],
+      "properties": {
+        "chassis_species": { "type": "string" },
+        "chassis_type": {
+          "type": "string",
+          "enum": ["bacteria", "yeast", "plant_seed", "plant_leaf", "insect_cell", "mammalian_cell", "edited_mammal_organ", "bioartificial_device"]
+        },
+        "edits_required": { "type": "array", "items": { "type": "string" } },
+        "risks": { "type": "array", "items": { "type": "string" } },
+        "alternatives": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "regulatory_context": {
+      "type": "object",
+      "required": ["tissue_or_cell", "promoter_or_grn", "ptm_notes"],
+      "properties": {
+        "tissue_or_cell": { "type": "string" },
+        "promoter_or_grn": { "type": "string" },
+        "ptm_notes": { "type": "string" }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["sources", "sha256", "createdAt"],
+      "properties": {
+        "sources": { "type": "array", "items": { "type": "string" } },
+        "sha256": { "type": "string", "minLength": 64 },
+        "createdAt": { "type": "string" }
+      }
+    },
+    "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+    "kill_criteria": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "condition", "action"],
+        "properties": {
+          "id": { "type": "string" },
+          "condition": { "type": "string" },
+          "action": { "type": "string", "enum": ["halt", "fallback_chassis", "downgrade_scope"] }
+        }
+      }
+    },
+    "release_scope": {
+      "type": "string",
+      "enum": ["research_only", "preclinical_candidate", "clinical_trial", "approved_drug"]
+    }
+  },
+  "additionalProperties": true
+}

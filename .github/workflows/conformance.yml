@@ -1,0 +1,60 @@
+name: bioir-spec
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  conformance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # 零依赖是硬要求：这里刻意不 pip install 任何东西（含 jsonschema）。
+      - name: 断言引擎零第三方依赖
+        run: |
+          python3 - <<'PY'
+          import ast, sys
+          src = open("tools/bioir_check.py", encoding="utf-8").read()
+          mods = set()
+          for n in ast.walk(ast.parse(src)):
+              if isinstance(n, ast.Import):
+                  mods |= {a.name.split(".")[0] for a in n.names}
+              elif isinstance(n, ast.ImportFrom) and n.module and n.level == 0:
+                  mods.add(n.module.split(".")[0])
+          std = {"argparse", "json", "os", "re", "sys", "__future__", "hashlib"}
+          extra = sorted(m for m in mods if m not in std)
+          if extra:
+              sys.exit("发现非标准库依赖: %s" % extra)
+          print("OK 仅用标准库:", sorted(mods))
+          PY
+
+      - name: JSON 可解析
+        run: |
+          python3 -c "import json,glob;[json.load(open(f,encoding='utf-8')) for f in glob.glob('schemas/*.json')+glob.glob('upstream/*.json')+['conformance/vectors.json']];print('JSON OK')"
+
+      # 防"把负例删光来骗绿"：套件里必须仍有正例与足量负例。
+      - name: 黄金向量构成未被抽空
+        run: |
+          python3 - <<'PY'
+          import json, sys
+          v = json.load(open("conformance/vectors.json", encoding="utf-8"))
+          pos = [x for x in v if x["expect"] == "valid"]
+          neg = [x for x in v if x["expect"] != "valid"]
+          labeled = [x for x in neg if x.get("violates")]
+          if len(pos) < 2 or len(neg) < 10 or len(labeled) != len(neg):
+              sys.exit("向量套件退化: valid=%d invalid=%d 带规则标签=%d"
+                       % (len(pos), len(neg), len(labeled)))
+          print("OK valid=%d invalid=%d，全部负例均断言具体规则标签" % (len(pos), len(neg)))
+          PY
+
+      - name: Selftest（含必须被拦住的负例）
+        run: python3 tools/bioir_check.py selftest
