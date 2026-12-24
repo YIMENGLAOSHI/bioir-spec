@@ -1,0 +1,293 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:bioir:utterance.v0.3.schema.json",
+  "title": "BioIR Gene Utterance v0.3 — 语用内核 + 七体裁",
+  "description": "把 bioir-spec v0.2 的『一张表格』重建为一门语言的语用内核。每个话语必须交代：用途(register)、意图(illocution)、时间(tense)、证据(evidential)、承诺(commitment)、指示(deixis)、受众(audience)、可修复性(repair)。语法是协调技术，不是生物学法则。",
+  "type": "object",
+  "required": [
+    "irVersion",
+    "utterance_id",
+    "register",
+    "illocution",
+    "subject",
+    "predicate",
+    "tense",
+    "evidential",
+    "deixis",
+    "audience",
+    "repair",
+    "polarity",
+    "quantifier",
+    "epistemic_state",
+    "provenance"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "irVersion": { "const": "0.3.0" },
+    "utterance_id": {
+      "type": "string",
+      "pattern": "^urn:bioir:u:[a-z0-9][a-z0-9._-]{3,63}$",
+      "description": "话语的稳定标识；同一语料内必须唯一（语义层跨文件检查）。"
+    },
+    "register": {
+      "enum": ["lab_notebook", "claim", "review", "regulatory", "exchange", "model_card", "correction"],
+      "description": "体裁：用途决定义务。同一事实在不同体裁下需要不同的语法标记。"
+    },
+    "illocution": {
+      "enum": ["assert", "propose", "query", "warn", "commit", "retract"],
+      "description": "言语行为：这句话要干什么。没有意图标记的语言只能记录，不能协商。"
+    },
+    "subject": {
+      "type": "object",
+      "required": ["namespace", "provider_id"],
+      "additionalProperties": false,
+      "description": "词法层：话语谈论的对象。用 namespace + provider_id 稳定指称，gene symbol 不是全球唯一 ID。",
+      "properties": {
+        "namespace": { "type": "string", "minLength": 2 },
+        "provider_id": { "type": "string", "minLength": 1 },
+        "taxon_id": { "type": "string", "minLength": 3 },
+        "symbol": { "type": "string", "minLength": 1 },
+        "assembly": { "type": "string", "minLength": 3 },
+        "family": { "type": "string", "minLength": 2 },
+        "label": { "type": "string", "minLength": 2 }
+      }
+    },
+    "predicate": {
+      "type": "object",
+      "required": ["text", "scope"],
+      "additionalProperties": false,
+      "description": "命题内容：说了什么，以及这个说法覆盖到哪。scope 是必须的，防止把单例说成普遍。",
+      "properties": {
+        "text": { "type": "string", "minLength": 8 },
+        "scope": { "type": "string", "minLength": 3 },
+        "criteria": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 3 }
+        },
+        "verdict": { "enum": ["supported", "refuted", "inconclusive"] },
+        "training_scope": { "type": "string", "minLength": 8 },
+        "limitations": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 3 }
+        }
+      }
+    },
+    "tense": {
+      "type": "object",
+      "required": ["as_of"],
+      "additionalProperties": false,
+      "description": "时态：任何断言都必须带时间坐标。as_of 是说话的时刻；valid_from/valid_to 是这句话的有效期；observation_time 是看到证据的时刻；event_time 是事情发生的时刻。",
+      "properties": {
+        "as_of": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$" },
+        "observation_time": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$" },
+        "event_time": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$" },
+        "valid_from": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$" },
+        "valid_to": { "type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$" }
+      }
+    },
+    "evidential": {
+      "type": "object",
+      "required": ["source", "access", "level", "independence", "supports", "sources", "synthetic"],
+      "additionalProperties": false,
+      "description": "证据性：说话人必须交代『你怎么知道的』，以及证据只支持到哪一层。level 复用 evidence-schema 的五级量表。",
+      "properties": {
+        "source": { "enum": ["direct", "instrumental", "inferential", "reported", "quotative"] },
+        "access": { "enum": ["observed", "measured", "computed", "read", "assumed"] },
+        "level": {
+          "enum": ["generated", "executed", "machine_checked", "numerically_reproduced", "externally_validated"],
+          "description": "generated / executed / machine_checked / numerically_reproduced / externally_validated（evidence-schema 五级量表）。"
+        },
+        "independence": { "enum": ["independent", "same_lab", "same_author", "shared_data"] },
+        "supports": { "enum": ["claim", "component", "background"] },
+        "sources": { "type": "array", "items": { "type": "string", "minLength": 3 } },
+        "synthetic": { "type": "boolean", "description": "合成/夹具证据必须显式标记；synthetic=true 不得声称 externally_validated。" }
+      }
+    },
+    "commitment": {
+      "type": "object",
+      "required": ["strength", "basis", "stake"],
+      "additionalProperties": false,
+      "description": "承诺：不是自评置信度，而是可被追责的立场。strength 是强度；basis 是依据类型；stake 是说错时要承担什么。",
+      "properties": {
+        "strength": { "type": "number", "minimum": 0, "maximum": 1 },
+        "basis": { "enum": ["judgment", "calibrated", "external"] },
+        "stake": { "type": "string", "minLength": 3 }
+      }
+    },
+    "deixis": {
+      "type": "object",
+      "required": ["speaker", "project", "community"],
+      "additionalProperties": false,
+      "description": "指示：谁在说、在哪个项目里说、对哪个共同体说。语言离不开说话人。",
+      "properties": {
+        "speaker": { "type": "string", "minLength": 2 },
+        "project": { "type": "string", "minLength": 2 },
+        "community": { "type": "string", "minLength": 2 },
+        "place": { "type": "string", "minLength": 2 }
+      }
+    },
+    "audience": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "enum": ["human", "machine"] },
+      "description": "受众：同一句话给人看和给机器看，需要的语法不同。"
+    },
+    "repair": {
+      "type": "object",
+      "required": ["status"],
+      "additionalProperties": false,
+      "description": "可修复性：话语不是判决，是可以被挑战、背书、撤销、替代的。",
+      "properties": {
+        "supersedes": {
+          "type": ["string", "null"],
+          "pattern": "^urn:bioir:u:[a-z0-9][a-z0-9._-]{3,63}$"
+        },
+        "reason": { "type": "string", "minLength": 3 },
+        "status": { "enum": ["open", "challenged", "endorsed", "retracted", "superseded"] }
+      }
+    },
+    "polarity": { "enum": ["affirm", "negate"] },
+    "quantifier": { "enum": ["existential", "universal", "generic"] },
+    "epistemic_state": {
+      "enum": ["known", "unknown", "contested", "not_applicable"],
+      "description": "认知状态：一门不能说『不知道』的语言会逼人编造。"
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["sources", "sha256", "created_at", "license"],
+      "additionalProperties": false,
+      "properties": {
+        "sources": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 3 } },
+        "sha256": { "type": "string", "pattern": "^(?!0{64}$)[0-9a-f]{64}$" },
+        "created_at": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$" },
+        "license": { "enum": ["CC0", "CC_BY", "MIT", "ODbL", "proprietary", "internal"] }
+      }
+    },
+    "extensions": {
+      "type": "object",
+      "patternProperties": { "^x-": {} },
+      "additionalProperties": false,
+      "description": "能产边际：允许借用和造词，但必须带 x- 前缀；高频扩展可经语法化晋升进内核。"
+    }
+  },
+  "allOf": [
+    {
+      "if": { "required": ["register"], "properties": { "register": { "const": "lab_notebook" } } },
+      "then": {
+        "properties": {
+          "illocution": { "const": "assert" },
+          "evidential": { "properties": { "source": { "enum": ["direct", "instrumental"] } } },
+          "tense": { "required": ["observation_time"] }
+        }
+      }
+    },
+    {
+      "if": { "required": ["register"], "properties": { "register": { "const": "claim" } } },
+      "then": {
+        "required": ["commitment"],
+        "properties": {
+          "evidential": {
+            "properties": {
+              "supports": { "const": "claim" },
+              "level": { "enum": ["executed", "machine_checked", "numerically_reproduced", "externally_validated"] }
+            }
+          },
+          "tense": { "required": ["valid_from"] }
+        }
+      }
+    },
+    {
+      "if": { "required": ["register"], "properties": { "register": { "const": "review" } } },
+      "then": {
+        "required": ["commitment"],
+        "properties": {
+          "illocution": { "enum": ["assert", "warn"] },
+          "predicate": { "required": ["verdict", "criteria"] }
+        }
+      }
+    },
+    {
+      "if": { "required": ["register"], "properties": { "register": { "const": "regulatory" } } },
+      "then": {
+        "required": ["commitment"],
+        "properties": {
+          "illocution": { "const": "assert" },
+          "evidential": { "properties": { "level": { "enum": ["numerically_reproduced", "externally_validated"] } } },
+          "tense": { "required": ["valid_from"] },
+          "audience": { "contains": { "const": "human" } },
+          "commitment": { "properties": { "strength": { "minimum": 0.7 } } }
+        }
+      }
+    },
+    {
+      "if": { "required": ["register"], "properties": { "register": { "const": "exchange" } } },
+      "then": {
+        "properties": {
+          "illocution": { "const": "assert" },
+          "audience": { "contains": { "const": "machine" } },
+          "subject": { "properties": { "namespace": { "enum": ["ncbi_gene", "uniprot", "ensembl", "doi", "purl"] } } },
+          "provenance": { "properties": { "license": { "enum": ["CC0", "CC_BY", "MIT", "ODbL"] } } }
+        }
+      }
+    },
+    {
+      "if": { "required": ["register"], "properties": { "register": { "const": "model_card" } } },
+      "then": {
+        "properties": {
+          "illocution": { "enum": ["assert", "warn"] },
+          "predicate": { "required": ["training_scope", "limitations"] }
+        }
+      }
+    },
+    {
+      "if": { "required": ["register"], "properties": { "register": { "const": "correction" } } },
+      "then": {
+        "properties": {
+          "illocution": { "const": "retract" },
+          "repair": {
+            "required": ["supersedes", "reason"],
+            "properties": {
+              "supersedes": { "type": "string" },
+              "status": { "enum": ["retracted", "superseded"] }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": { "required": ["illocution"], "properties": { "illocution": { "const": "retract" } } },
+      "then": {
+        "properties": {
+          "repair": {
+            "required": ["supersedes"],
+            "properties": { "supersedes": { "type": "string" } }
+          }
+        }
+      }
+    },
+    {
+      "if": { "required": ["epistemic_state"], "properties": { "epistemic_state": { "const": "unknown" } } },
+      "then": {
+        "properties": { "commitment": { "properties": { "strength": { "maximum": 0.2 } } } }
+      }
+    },
+    {
+      "if": { "required": ["evidential"], "properties": { "evidential": { "required": ["synthetic"], "properties": { "synthetic": { "const": true } } } } },
+      "then": {
+        "properties": {
+          "evidential": { "properties": { "level": { "enum": ["generated", "executed", "machine_checked", "numerically_reproduced"] } } }
+        }
+      }
+    },
+    {
+      "if": { "required": ["polarity", "illocution"], "properties": { "polarity": { "const": "negate" }, "illocution": { "const": "assert" } } },
+      "then": {
+        "properties": {
+          "evidential": { "properties": { "level": { "enum": ["machine_checked", "numerically_reproduced", "externally_validated"] } } }
+        }
+      }
+    }
+  ]
+}

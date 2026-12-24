@@ -1,0 +1,64 @@
+{
+  "irVersion": "0.3.0",
+  "utterance_id": "urn:bioir:u:exc-osrhsa-001",
+  "register": "exchange",
+  "illocution": "assert",
+  "subject": {
+    "namespace": "ncbi_gene",
+    "provider_id": "4333998",
+    "taxon_id": "NCBITaxon:4530",
+    "symbol": "ALB",
+    "assembly": "IRGSP-1.0"
+  },
+  "predicate": {
+    "text": "OsrHSA 10g/50mL 批次 2026-12 交付",
+    "scope": "shipment lot"
+  },
+  "tense": {
+    "as_of": "2026-12-24T00:00:00Z",
+    "observation_time": "2026-12-23T00:00:00Z",
+    "event_time": "2026-12-23T00:00:00Z",
+    "valid_from": "2026-12-23T00:00:00Z",
+    "valid_to": null
+  },
+  "evidential": {
+    "source": "reported",
+    "access": "read",
+    "level": "executed",
+    "independence": "independent",
+    "supports": "component",
+    "sources": [
+      "batch record 2026-12"
+    ],
+    "synthetic": false
+  },
+  "commitment": {
+    "strength": 0.5,
+    "basis": "judgment",
+    "stake": "none"
+  },
+  "deixis": {
+    "speaker": "lab-tech-07",
+    "project": "bioir-spec",
+    "community": "plant-molecular-farming"
+  },
+  "audience": [
+    "machine"
+  ],
+  "repair": {
+    "supersedes": null,
+    "reason": "initial observation",
+    "status": "open"
+  },
+  "polarity": "affirm",
+  "quantifier": "existential",
+  "epistemic_state": "known",
+  "provenance": {
+    "sources": [
+      "batch record 2026-12"
+    ],
+    "sha256": "53593cbb9656d026e56949cfc4963d1805cd38d395497a985419df16ef5146c1",
+    "created_at": "2026-12-24T00:00:00Z",
+    "license": "CC_BY"
+  }
+}

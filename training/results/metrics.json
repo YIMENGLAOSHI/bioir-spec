@@ -1,0 +1,81 @@
+{
+  "accuracy": 1.0,
+  "per_class": {
+    "claim": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 10
+    },
+    "exchange": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 10
+    },
+    "lab_notebook": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 10
+    },
+    "model_card": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 10
+    },
+    "review": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 10
+    }
+  },
+  "confusion_matrix": {
+    "claim": {
+      "claim": 10,
+      "exchange": 0,
+      "lab_notebook": 0,
+      "model_card": 0,
+      "review": 0
+    },
+    "exchange": {
+      "claim": 0,
+      "exchange": 10,
+      "lab_notebook": 0,
+      "model_card": 0,
+      "review": 0
+    },
+    "lab_notebook": {
+      "claim": 0,
+      "exchange": 0,
+      "lab_notebook": 10,
+      "model_card": 0,
+      "review": 0
+    },
+    "model_card": {
+      "claim": 0,
+      "exchange": 0,
+      "lab_notebook": 0,
+      "model_card": 10,
+      "review": 0
+    },
+    "review": {
+      "claim": 0,
+      "exchange": 0,
+      "lab_notebook": 0,
+      "model_card": 0,
+      "review": 10
+    }
+  },
+  "n": 50,
+  "model": "multinomial Naive Bayes (pure Python, Laplace smoothing)",
+  "task": "predict register from utterance content",
+  "train_rows": 190,
+  "val_rows": 50,
+  "train_sha256": "5f0884164d8c145ad589053a63f57565e1e5491d2064e228df19f11c8c4f1a1d",
+  "val_sha256": "61493d5cb29df5e021fc511fe383a72311f39f2b03b99a7fad0659247154e217",
+  "model_sha256": "bc3ae4081317e51c31287f85d03bc95512962991e006048ed5485f148037cbc8",
+  "note": "合成数据试点；不代表真实生物学，也不构成大规模训练。"
+}

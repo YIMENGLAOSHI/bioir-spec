@@ -102,6 +102,25 @@ S1 关 id 唯一性                      承重  -> s1-duplicate-kill-id 失效
    入选《Science》2025 十大突破），与 69 编辑的 271 天几乎同级。
    文档的兼容性矩阵把"编辑越多"默认为越强，这一隐含排序需要打问号。
 
+## v0.3 语用内核（新增，2026-12-24）
+
+v0.2 管的是「字段对不对」；v0.3 管的是「这句话该不该说」。它把本仓从一张表格重建成一门语言：
+
+- `grammar/v0.3/`：v0.3 语用内核——8 个语用范畴（体裁 / 意图 / 时间 / 证据 / 承诺 / 指示 / 受众 / 修复）
+  + 3 个功能范畴（否定 / 量词 / 认知状态）+ 7 个体裁
+  （lab_notebook / claim / review / regulatory / exchange / model_card / correction）。
+- `grammar/v0.3/conformance/vectors.json`：21 条语用向量（7 正 14 负），
+  `python grammar/v0.3/tools/utterance_check.py selftest` → 21/21。
+- `grammar/v0.3/tools/utterance_check.py`：零依赖校验器 + `translate` 翻译损失报告。
+- `docs/GENOPRAGMATICS.md`：设计报告《基因语言设计学》——七条设计公理、五层语法栈、体裁矩阵、
+  时间系统、证据系统、承诺与修复。
+- `training/`：小规模训练试点（合成数据 → 语用话语 → 朴素贝叶斯），含许可门禁与 run manifest。
+  **不是大规模训练**，也不代表生物学结论。
+
+实测：21/21 语用向量；schema 通过 Draft 2020-12 元模式校验；结构层与官方 `jsonschema` 在 21 条向量上判定一致；
+3000 次模糊测试零分歧；7/7 体裁示例通过；试点验证集准确率 1.0000
+（合成模板高度可分，只是管线冒烟测试，不代表模型能力）。
+
 ## 非目标（不声称）
 
 - 不声称任何跨物种功能等价已被实验证实；`confidence` 只是声称者的自评，
@@ -113,8 +132,17 @@ S1 关 id 唯一性                      承重  -> s1-duplicate-kill-id 失效
 ## 用法
 
 ```bash
+# v0.2 结构契约
 python tools/bioir_check.py selftest              # 16/16 黄金向量
 python tools/bioir_check.py check <bundle.json>   # 校验实例
+
+# v0.3 语用内核
+python grammar/v0.3/tools/utterance_check.py selftest
+python grammar/v0.3/tools/utterance_check.py check grammar/v0.3/examples/*.json
+python grammar/v0.3/tools/utterance_check.py translate grammar/v0.3/examples/claim.osrhsa.json --to exchange
+
+# 训练试点（合成数据；不是大规模训练）
+cd training && python3 make_synthetic.py && python3 build_dataset.py && python3 train_pilot.py
 ```
 
 ## 许可

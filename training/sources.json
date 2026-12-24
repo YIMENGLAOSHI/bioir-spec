@@ -1,0 +1,56 @@
+{
+  "policy": "default-deny",
+  "note": "真实数据逐源登记；未登记或拒绝的源一律不得进入训练集。pilot 只使用 synthetic 源。",
+  "sources": [
+    {
+      "id": "ncbi_gene",
+      "name": "NCBI Gene",
+      "license": "public_domain",
+      "redistribute": true,
+      "attribution": "NCBI",
+      "allowed": true
+    },
+    {
+      "id": "uniprot",
+      "name": "UniProtKB",
+      "license": "CC_BY_4.0",
+      "redistribute": true,
+      "attribution": "UniProt, CC BY 4.0",
+      "allowed": true
+    },
+    {
+      "id": "ensembl",
+      "name": "Ensembl",
+      "license": "EMBL_EBI_terms",
+      "redistribute": false,
+      "attribution": "EMBL-EBI",
+      "allowed": true
+    },
+    {
+      "id": "oma_orthologs",
+      "name": "OMA Orthologs",
+      "license": "research_use_only",
+      "redistribute": false,
+      "attribution": "OMA",
+      "allowed": false,
+      "reason": "research-use only；不得再分发，也不得作为可对外发布的训练集"
+    },
+    {
+      "id": "tcga",
+      "name": "TCGA",
+      "license": "controlled_access",
+      "redistribute": false,
+      "attribution": "TCGA",
+      "allowed": false,
+      "reason": "受控访问；患者级数据不得进入公开训练集"
+    },
+    {
+      "id": "synthetic",
+      "name": "Synthetic fixtures",
+      "license": "CC0",
+      "redistribute": true,
+      "attribution": "bioir-spec synthetic fixtures",
+      "allowed": true
+    }
+  ]
+}

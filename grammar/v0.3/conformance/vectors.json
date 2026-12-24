@@ -1,0 +1,1474 @@
+[
+  {
+    "id": "v03-lab-notebook-osrhsa",
+    "expect": "valid",
+    "instance": {
+      "irVersion": "0.3.0",
+      "utterance_id": "urn:bioir:u:lab-osrhsa-2026-001",
+      "register": "lab_notebook",
+      "illocution": "assert",
+      "subject": {
+        "namespace": "ncbi_gene",
+        "provider_id": "4333998",
+        "taxon_id": "NCBITaxon:4530",
+        "symbol": "ALB",
+        "assembly": "IRGSP-1.0"
+      },
+      "predicate": {
+        "text": "OsrHSA 在水稻胚乳蛋白体中表达，纯度 99.9999%",
+        "scope": "single run"
+      },
+      "tense": {
+        "as_of": "2026-12-20T10:00:00Z",
+        "observation_time": "2026-12-20T09:00:00Z",
+        "event_time": "2026-12-20T09:00:00Z",
+        "valid_from": "2026-12-20T00:00:00Z",
+        "valid_to": null
+      },
+      "evidential": {
+        "source": "instrumental",
+        "access": "measured",
+        "level": "executed",
+        "independence": "independent",
+        "supports": "component",
+        "sources": [
+          "lab notebook run 2026-12-20"
+        ],
+        "synthetic": false
+      },
+      "commitment": {
+        "strength": 0.5,
+        "basis": "judgment",
+        "stake": "internal QC only"
+      },
+      "deixis": {
+        "speaker": "lab-tech-07",
+        "project": "bioir-spec",
+        "community": "plant-molecular-farming"
+      },
+      "audience": [
+        "human"
+      ],
+      "repair": {
+        "supersedes": null,
+        "reason": "initial observation",
+        "status": "open"
+      },
+      "polarity": "affirm",
+      "quantifier": "existential",
+      "epistemic_state": "known",
+      "provenance": {
+        "sources": [
+          "lab notebook 2026-12-20"
+        ],
+        "sha256": "53593cbb9656d026e56949cfc4963d1805cd38d395497a985419df16ef5146c1",
+        "created_at": "2026-12-20T09:00:00Z",
+        "license": "internal"
+      }
+    },
+    "note": "实验记录体：亲历/仪器证据 + 观察时刻"
+  },
+  {
+    "id": "v03-claim-osrhsa",
+    "expect": "valid",
+    "instance": {
+      "irVersion": "0.3.0",
+      "utterance_id": "urn:bioir:u:claim-osrhsa-001",
+      "register": "claim",
+      "illocution": "assert",
+      "subject": {
+        "namespace": "ncbi_gene",
+        "provider_id": "4333998",
+        "taxon_id": "NCBITaxon:4530",
+        "symbol": "ALB",
+        "assembly": "IRGSP-1.0"
+      },
+      "predicate": {
+        "text": "OsrHSA 已获 NMPA 批准，用于肝硬化低白蛋白血症",
+        "scope": "mainland China, 2025-07"
+      },
+      "tense": {
+        "as_of": "2026-12-24T00:00:00Z",
+        "observation_time": "2025-07-18T00:00:00Z",
+        "event_time": "2025-07-18T00:00:00Z",
+        "valid_from": "2025-07-18T00:00:00Z",
+        "valid_to": null
+      },
+      "evidential": {
+        "source": "reported",
+        "access": "read",
+        "level": "externally_validated",
+        "independence": "independent",
+        "supports": "claim",
+        "sources": [
+          "NMPA approval record S20250039",
+          "Gut 2025;74(9):1476-1485"
+        ],
+        "synthetic": false
+      },
+      "commitment": {
+        "strength": 0.8,
+        "basis": "external",
+        "stake": "regulatory citation"
+      },
+      "deixis": {
+        "speaker": "lab-tech-07",
+        "project": "bioir-spec",
+        "community": "plant-molecular-farming"
+      },
+      "audience": [
+        "human",
+        "machine"
+      ],
+      "repair": {
+        "supersedes": null,
+        "reason": "initial claim",
+        "status": "open"
+      },
+      "polarity": "affirm",
+      "quantifier": "existential",
+      "epistemic_state": "known",
+      "provenance": {
+        "sources": [
+          "NMPA approval record S20250039",
+          "Gut 2025;74(9):1476-1485"
+        ],
+        "sha256": "53593cbb9656d026e56949cfc4963d1805cd38d395497a985419df16ef5146c1",
+        "created_at": "2026-12-24T00:00:00Z",
+        "license": "CC_BY"
+      }
+    },
+    "note": "声称体：证据等级 + 承诺 + 有效期"
+  },
+  {
+    "id": "v03-regulatory-osrhsa",
+    "expect": "valid",
+    "instance": {
+      "irVersion": "0.3.0",
+      "utterance_id": "urn:bioir:u:reg-osrhsa-001",
+      "register": "regulatory",
+      "illocution": "assert",
+      "subject": {
+        "namespace": "ncbi_gene",
+        "provider_id": "4333998",
+        "taxon_id": "NCBITaxon:4530",
+        "symbol": "ALB",
+        "assembly": "IRGSP-1.0"
+      },
+      "predicate": {
+        "text": "OsrHSA 已获 NMPA 批准，用于肝硬化低白蛋白血症",
+        "scope": "mainland China, 2025-07"
+      },
+      "tense": {
+        "as_of": "2026-12-24T00:00:00Z",
+        "observation_time": "2025-07-18T00:00:00Z",
+        "event_time": "2025-07-18T00:00:00Z",
+        "valid_from": "2025-07-18T00:00:00Z",
+        "valid_to": null
+      },
+      "evidential": {
+        "source": "reported",
+        "access": "read",
+        "level": "externally_validated",
+        "independence": "independent",
+        "supports": "claim",
+        "sources": [
+          "NMPA approval record S20250039",
+          "Gut 2025;74(9):1476-1485"
+        ],
+        "synthetic": false
+      },
+      "commitment": {
+        "strength": 0.9,
+        "basis": "external",
+        "stake": "NMPA filing"
+      },
+      "deixis": {
+        "speaker": "lab-tech-07",
+        "project": "bioir-spec",
+        "community": "plant-molecular-farming"
+      },
+      "audience": [
+        "human"
+      ],
+      "repair": {
+        "supersedes": null,
+        "reason": "initial claim",
+        "status": "open"
+      },
+      "polarity": "affirm",
+      "quantifier": "existential",
+      "epistemic_state": "known",
+      "provenance": {
+        "sources": [
+          "NMPA approval record S20250039",
+          "Gut 2025;74(9):1476-1485"
+        ],
+        "sha256": "53593cbb9656d026e56949cfc4963d1805cd38d395497a985419df16ef5146c1",
+        "created_at": "2026-12-24T00:00:00Z",
+        "license": "CC_BY"
+      }
+    },
+    "note": "申报体：强证据 + 强承诺 + 人类受众"
+  },
+  {
+    "id": "v03-exchange-osrhsa",
+    "expect": "valid",
+    "instance": {
+      "irVersion": "0.3.0",
+      "utterance_id": "urn:bioir:u:exc-osrhsa-001",
+      "register": "exchange",
+      "illocution": "assert",
+      "subject": {
+        "namespace": "ncbi_gene",
+        "provider_id": "4333998",
+        "taxon_id": "NCBITaxon:4530",
+        "symbol": "ALB",
+        "assembly": "IRGSP-1.0"
+      },
+      "predicate": {
+        "text": "OsrHSA 10g/50mL 批次 2026-12 交付",
+        "scope": "shipment lot"
+      },
+      "tense": {
+        "as_of": "2026-12-24T00:00:00Z",
+        "observation_time": "2026-12-23T00:00:00Z",
+        "event_time": "2026-12-23T00:00:00Z",
+        "valid_from": "2026-12-23T00:00:00Z",
+        "valid_to": null
+      },
+      "evidential": {
+        "source": "reported",
+        "access": "read",
+        "level": "executed",
+        "independence": "independent",
+        "supports": "component",
+        "sources": [
+          "batch record 2026-12"
+        ],
+        "synthetic": false
+      },
+      "commitment": {
+        "strength": 0.5,
+        "basis": "judgment",
+        "stake": "none"
+      },
+      "deixis": {
+        "speaker": "lab-tech-07",
+        "project": "bioir-spec",
+        "community": "plant-molecular-farming"
+      },
+      "audience": [
+        "machine"
+      ],
+      "repair": {
+        "supersedes": null,
+        "reason": "initial observation",
+        "status": "open"
+      },
+      "polarity": "affirm",
+      "quantifier": "existential",
+      "epistemic_state": "known",
+      "provenance": {
+        "sources": [
+          "batch record 2026-12"
+        ],
+        "sha256": "53593cbb9656d026e56949cfc4963d1805cd38d395497a985419df16ef5146c1",
+        "created_at": "2026-12-24T00:00:00Z",
+        "license": "CC_BY"
+      }
+    },
+    "note": "交换体：稳定 ID + 哈希 + 开放许可 + 机器受众"
+  },
+  {
+    "id": "v03-model-card-orthology",
+    "expect": "valid",
+    "instance": {
+      "irVersion": "0.3.0",
+      "utterance_id": "urn:bioir:u:mc-orth-001",
+      "register": "model_card",
+      "illocution": "warn",
+      "subject": {
+        "namespace": "doi",
+        "provider_id": "10.0000/orthology-model-v1"
+      },
+      "predicate": {
+        "text": "跨物种 orthology 模型的训练范围与局限",
+        "scope": "plants only",
+        "training_scope": "12 plant genomes, OMA orthogroups v3",
+        "limitations": [
+          "no animal taxa",
+          "no single-cell data"
+        ]
+      },
+      "tense": {
+        "as_of": "2026-12-20T10:00:00Z",
+        "observation_time": "2026-12-19T10:00:00Z",
+        "event_time": "2026-12-19T10:00:00Z",
+        "valid_from": "2026-12-19T00:00:00Z",
+        "valid_to": null
+      },
+      "evidential": {
+        "source": "inferential",
+        "access": "computed",
+        "level": "machine_checked",
+        "independence": "same_lab",
+        "supports": "background",
+        "sources": [
+          "training run log"
+        ],
+        "synthetic": false
+      },
+      "commitment": {
+        "strength": 0.5,
+        "basis": "judgment",
+        "stake": "internal QC only"
+      },
+      "deixis": {
+        "speaker": "lab-tech-07",
+        "project": "bioir-spec",
+        "community": "plant-molecular-farming"
+      },
+      "audience": [
+        "human",
+        "machine"
+      ],
+      "repair": {
+        "supersedes": null,
+        "reason": "initial observation",
+        "status": "open"
+      },
+      "polarity": "affirm",
+      "quantifier": "existential",
+      "epistemic_state": "known",
+      "provenance": {
+        "sources": [
+          "training run log"
+        ],
+        "sha256": "53593cbb9656d026e56949cfc4963d1805cd38d395497a985419df16ef5146c1",
+        "created_at": "2026-12-19T10:00:00Z",
+        "license": "internal"
+      }
+    },
+    "note": "模型卡：训练范围 + 局限"
+  },
+  {
+    "id": "v03-review-pigbridge",
+    "expect": "valid",
+    "instance": {
+      "irVersion": "0.3.0",
+      "utterance_id": "urn:bioir:u:rev-pigbridge-001",
+      "register": "review",
+      "illocution": "assert",
+      "subject": {
+        "namespace": "doi",
+        "provider_id": "10.1016/j.lancet.2026.09.001"
+      },
+      "predicate": {
+        "text": "猪肾作为过渡桥梁这一说法是否成立",
+        "scope": "living human, 2025-2026",
+        "verdict": "inconclusive",
+        "criteria": [
+          "n=1",
+          "no control arm"
+        ]
+      },
+      "tense": {
+        "as_of": "2026-12-24T00:00:00Z",
+        "observation_time": "2026-09-30T00:00:00Z",
+        "valid_from": "2026-09-30T00:00:00Z",
+        "valid_to": null
+      },
+      "evidential": {
+        "source": "quotative",
+        "access": "read",
+        "level": "externally_validated",
+        "independence": "independent",
+        "supports": "claim",
+        "sources": [
+          "Lancet 2026 case report"
+        ],
+        "synthetic": false
+      },
+      "commitment": {
+        "strength": 0.6,
+        "basis": "judgment",
+        "stake": "review opinion"
+      },
+      "deixis": {
+        "speaker": "lab-tech-07",
+        "project": "bioir-spec",
+        "community": "plant-molecular-farming"
+      },
+      "audience": [
+        "human"
+      ],
+      "repair": {
+        "supersedes": null,
+        "reason": "initial observation",
+        "status": "open"
+      },
+      "polarity": "affirm",
+      "quantifier": "existential",
+      "epistemic_state": "known",
+      "provenance": {
+        "sources": [
+          "Lancet 2026 case report"
+        ],
+        "sha256": "53593cbb9656d026e56949cfc4963d1805cd38d395497a985419df16ef5146c1",
+        "created_at": "2026-12-24T00:00:00Z",
+        "license": "CC_BY"
+      }
+    },
+    "note": "评审体：裁决 + 判据"
+  },
+  {
+    "id": "v03-correction-pig",
+    "expect": "valid",
+    "instance": {
+      "irVersion": "0.3.0",
+      "utterance_id": "urn:bioir:u:cor-pig-001",
+      "register": "correction",
+      "illocution": "retract",
+      "subject": {
+        "namespace": "doi",
+        "provider_id": "10.1016/j.lancet.2026.09.001"
+      },
+      "predicate": {
+        "text": "撤回『猪肾已实现终点式移植』这一说法",
+        "scope": "pig kidney case"
+      },
+      "tense": {
+        "as_of": "2026-12-24T00:00:00Z",
+        "observation_time": "2026-09-30T00:00:00Z",
+        "event_time": "2026-09-30T00:00:00Z",
+        "valid_from": "2026-09-30T00:00:00Z",
+        "valid_to": null
+      },
+      "evidential": {
+        "source": "quotative",
+        "access": "read",
+        "level": "externally_validated",
+        "independence": "independent",
+        "supports": "background",
+        "sources": [
+          "Lancet 2026 case report"
+        ],
+        "synthetic": false
+      },
+      "deixis": {
+        "speaker": "lab-tech-07",
+        "project": "bioir-spec",
+        "community": "plant-molecular-farming"
+      },
+      "audience": [
+        "human"
+      ],
+      "repair": {
+        "supersedes": "urn:bioir:u:claim-pig-001",
+        "reason": "案例实为过渡桥梁，不是终点",
+        "status": "retracted"
+      },
+      "polarity": "negate",
+      "quantifier": "existential",
+      "epistemic_state": "known",
+      "provenance": {
+        "sources": [
+          "Lancet 2026 case report"
+        ],
+        "sha256": "53593cbb9656d026e56949cfc4963d1805cd38d395497a985419df16ef5146c1",
+        "created_at": "2026-12-24T00:00:00Z",
+        "license": "CC_BY"
+      }
+    },
+    "note": "更正体：撤销必须指向被替代的话语"
+  },
+  {
+    "id": "r1-lab-reported",
+    "expect": "invalid",
+    "instance": {
+      "irVersion": "0.3.0",
+      "utterance_id": "urn:bioir:u:lab-osrhsa-2026-001",
+      "register": "lab_notebook",
+      "illocution": "assert",
+      "subject": {
+        "namespace": "ncbi_gene",
+        "provider_id": "4333998",
+        "taxon_id": "NCBITaxon:4530",
+        "symbol": "ALB",
+        "assembly": "IRGSP-1.0"
+      },
+      "predicate": {
+        "text": "OsrHSA 在水稻胚乳蛋白体中表达，纯度 99.9999%",
+        "scope": "single run"
+      },
+      "tense": {
+        "as_of": "2026-12-20T10:00:00Z",
+        "observation_time": "2026-12-20T09:00:00Z",
+        "event_time": "2026-12-20T09:00:00Z",
+        "valid_from": "2026-12-20T00:00:00Z",
+        "valid_to": null
+      },
+      "evidential": {
+        "source": "reported",
+        "access": "measured",
+        "level": "executed",
+        "independence": "independent",
+        "supports": "component",
+        "sources": [
+          "lab notebook run 2026-12-20"
+        ],
+        "synthetic": false
+      },
+      "commitment": {
+        "strength": 0.5,
+        "basis": "judgment",
+        "stake": "internal QC only"
+      },
+      "deixis": {
+        "speaker": "lab-tech-07",
+        "project": "bioir-spec",
+        "community": "plant-molecular-farming"
+      },
+      "audience": [
+        "human"
+      ],
+      "repair": {
+        "supersedes": null,
+        "reason": "initial observation",
+        "status": "open"
+      },
+      "polarity": "affirm",
+      "quantifier": "existential",
+      "epistemic_state": "known",
+      "provenance": {
+        "sources": [
+          "lab notebook 2026-12-20"
+        ],
+        "sha256": "53593cbb9656d026e56949cfc4963d1805cd38d395497a985419df16ef5146c1",
+        "created_at": "2026-12-20T09:00:00Z",
+        "license": "internal"
+      }
+    },
+    "note": "实验记录体不得用转述证据",
+    "violates": "R"
+  },
+  {
+    "id": "r2-claim-no-commitment",
+    "expect": "invalid",
+    "instance": {
+      "irVersion": "0.3.0",
+      "utterance_id": "urn:bioir:u:claim-osrhsa-001",
+      "register": "claim",
+      "illocution": "assert",
+      "subject": {
+        "namespace": "ncbi_gene",
+        "provider_id": "4333998",
+        "taxon_id": "NCBITaxon:4530",
+        "symbol": "ALB",
+        "assembly": "IRGSP-1.0"
+      },
+      "predicate": {
+        "text": "OsrHSA 已获 NMPA 批准，用于肝硬化低白蛋白血症",
+        "scope": "mainland China, 2025-07"
+      },
+      "tense": {
+        "as_of": "2026-12-24T00:00:00Z",
+        "observation_time": "2025-07-18T00:00:00Z",
+        "event_time": "2025-07-18T00:00:00Z",
+        "valid_from": "2025-07-18T00:00:00Z",
+        "valid_to": null
+      },
+      "evidential": {
+        "source": "reported",
+        "access": "read",
+        "level": "externally_validated",
+        "independence": "independent",
+        "supports": "claim",
+        "sources": [
+          "NMPA approval record S20250039",
+          "Gut 2025;74(9):1476-1485"
+        ],
+        "synthetic": false
+      },
+      "deixis": {
+        "speaker": "lab-tech-07",
+        "project": "bioir-spec",
+        "community": "plant-molecular-farming"
+      },
+      "audience": [
+        "human",
+        "machine"
+      ],
+      "repair": {
+        "supersedes": null,
+        "reason": "initial claim",
+        "status": "open"
+      },
+      "polarity": "affirm",
+      "quantifier": "existential",
+      "epistemic_state": "known",
+      "provenance": {
+        "sources": [
+          "NMPA approval record S20250039",
+          "Gut 2025;74(9):1476-1485"
+        ],
+        "sha256": "53593cbb9656d026e56949cfc4963d1805cd38d395497a985419df16ef5146c1",
+        "created_at": "2026-12-24T00:00:00Z",
+        "license": "CC_BY"
+      }
+    },
+    "note": "声称必须带承诺",
+    "violates": "R"
+  },
+  {
+    "id": "r3-claim-generated-level",
+    "expect": "invalid",
+    "instance": {
+      "irVersion": "0.3.0",
+      "utterance_id": "urn:bioir:u:claim-osrhsa-001",
+      "register": "claim",
+      "illocution": "assert",
+      "subject": {
+        "namespace": "ncbi_gene",
+        "provider_id": "4333998",
+        "taxon_id": "NCBITaxon:4530",
+        "symbol": "ALB",
+        "assembly": "IRGSP-1.0"
+      },
+      "predicate": {
+        "text": "OsrHSA 已获 NMPA 批准，用于肝硬化低白蛋白血症",
+        "scope": "mainland China, 2025-07"
+      },
+      "tense": {
+        "as_of": "2026-12-24T00:00:00Z",
+        "observation_time": "2025-07-18T00:00:00Z",
+        "event_time": "2025-07-18T00:00:00Z",
+        "valid_from": "2025-07-18T00:00:00Z",
+        "valid_to": null
+      },
+      "evidential": {
+        "source": "reported",
+        "access": "read",
+        "level": "generated",
+        "independence": "independent",
+        "supports": "claim",
+        "sources": [
+          "NMPA approval record S20250039",
+          "Gut 2025;74(9):1476-1485"
+        ],
+        "synthetic": false
+      },
+      "commitment": {
+        "strength": 0.8,
+        "basis": "external",
+        "stake": "regulatory citation"
+      },
+      "deixis": {
+        "speaker": "lab-tech-07",
+        "project": "bioir-spec",
+        "community": "plant-molecular-farming"
+      },
+      "audience": [
+        "human",
+        "machine"
+      ],
+      "repair": {
+        "supersedes": null,
+        "reason": "initial claim",
+        "status": "open"
+      },
+      "polarity": "affirm",
+      "quantifier": "existential",
+      "epistemic_state": "known",
+      "provenance": {
+        "sources": [
+          "NMPA approval record S20250039",
+          "Gut 2025;74(9):1476-1485"
+        ],
+        "sha256": "53593cbb9656d026e56949cfc4963d1805cd38d395497a985419df16ef5146c1",
+        "created_at": "2026-12-24T00:00:00Z",
+        "license": "CC_BY"
+      }
+    },
+    "note": "声称不得只凭 generated 级证据",
+    "violates": "R"
+  },
+  {
+    "id": "r4-regulatory-machine-checked",
+    "expect": "invalid",
+    "instance": {
+      "irVersion": "0.3.0",
+      "utterance_id": "urn:bioir:u:reg-osrhsa-001",
+      "register": "regulatory",
+      "illocution": "assert",
+      "subject": {
+        "namespace": "ncbi_gene",
+        "provider_id": "4333998",
+        "taxon_id": "NCBITaxon:4530",
+        "symbol": "ALB",
+        "assembly": "IRGSP-1.0"
+      },
+      "predicate": {
+        "text": "OsrHSA 已获 NMPA 批准，用于肝硬化低白蛋白血症",
+        "scope": "mainland China, 2025-07"
+      },
+      "tense": {
+        "as_of": "2026-12-24T00:00:00Z",
+        "observation_time": "2025-07-18T00:00:00Z",
+        "event_time": "2025-07-18T00:00:00Z",
+        "valid_from": "2025-07-18T00:00:00Z",
+        "valid_to": null
+      },
+      "evidential": {
+        "source": "reported",
+        "access": "read",
+        "level": "machine_checked",
+        "independence": "independent",
+        "supports": "claim",
+        "sources": [
+          "NMPA approval record S20250039",
+          "Gut 2025;74(9):1476-1485"
+        ],
+        "synthetic": false
+      },
+      "commitment": {
+        "strength": 0.9,
+        "basis": "external",
+        "stake": "NMPA filing"
+      },
+      "deixis": {
+        "speaker": "lab-tech-07",
+        "project": "bioir-spec",
+        "community": "plant-molecular-farming"
+      },
+      "audience": [
+        "human"
+      ],
+      "repair": {
+        "supersedes": null,
+        "reason": "initial claim",
+        "status": "open"
+      },
+      "polarity": "affirm",
+      "quantifier": "existential",
+      "epistemic_state": "known",
+      "provenance": {
+        "sources": [
+          "NMPA approval record S20250039",
+          "Gut 2025;74(9):1476-1485"
+        ],
+        "sha256": "53593cbb9656d026e56949cfc4963d1805cd38d395497a985419df16ef5146c1",
+        "created_at": "2026-12-24T00:00:00Z",
+        "license": "CC_BY"
+      }
+    },
+    "note": "申报体不得只凭 machine_checked",
+    "violates": "R"
+  },
+  {
+    "id": "r5-exchange-no-provider",
+    "expect": "invalid",
+    "instance": {
+      "irVersion": "0.3.0",
+      "utterance_id": "urn:bioir:u:exc-osrhsa-001",
+      "register": "exchange",
+      "illocution": "assert",
+      "subject": {
+        "namespace": "my_lab",
+        "provider_id": "4333998",
+        "taxon_id": "NCBITaxon:4530",
+        "symbol": "ALB",
+        "assembly": "IRGSP-1.0"
+      },
+      "predicate": {
+        "text": "OsrHSA 10g/50mL 批次 2026-12 交付",
+        "scope": "shipment lot"
+      },
+      "tense": {
+        "as_of": "2026-12-24T00:00:00Z",
+        "observation_time": "2026-12-23T00:00:00Z",
+        "event_time": "2026-12-23T00:00:00Z",
+        "valid_from": "2026-12-23T00:00:00Z",
+        "valid_to": null
+      },
+      "evidential": {
+        "source": "reported",
+        "access": "read",
+        "level": "executed",
+        "independence": "independent",
+        "supports": "component",
+        "sources": [
+          "batch record 2026-12"
+        ],
+        "synthetic": false
+      },
+      "commitment": {
+        "strength": 0.5,
+        "basis": "judgment",
+        "stake": "none"
+      },
+      "deixis": {
+        "speaker": "lab-tech-07",
+        "project": "bioir-spec",
+        "community": "plant-molecular-farming"
+      },
+      "audience": [
+        "machine"
+      ],
+      "repair": {
+        "supersedes": null,
+        "reason": "initial observation",
+        "status": "open"
+      },
+      "polarity": "affirm",
+      "quantifier": "existential",
+      "epistemic_state": "known",
+      "provenance": {
+        "sources": [
+          "batch record 2026-12"
+        ],
+        "sha256": "53593cbb9656d026e56949cfc4963d1805cd38d395497a985419df16ef5146c1",
+        "created_at": "2026-12-24T00:00:00Z",
+        "license": "CC_BY"
+      }
+    },
+    "note": "交换体必须用稳定命名空间",
+    "violates": "R"
+  },
+  {
+    "id": "r6-correction-no-supersedes",
+    "expect": "invalid",
+    "instance": {
+      "irVersion": "0.3.0",
+      "utterance_id": "urn:bioir:u:cor-pig-001",
+      "register": "correction",
+      "illocution": "retract",
+      "subject": {
+        "namespace": "doi",
+        "provider_id": "10.1016/j.lancet.2026.09.001"
+      },
+      "predicate": {
+        "text": "撤回『猪肾已实现终点式移植』这一说法",
+        "scope": "pig kidney case"
+      },
+      "tense": {
+        "as_of": "2026-12-24T00:00:00Z",
+        "observation_time": "2026-09-30T00:00:00Z",
+        "event_time": "2026-09-30T00:00:00Z",
+        "valid_from": "2026-09-30T00:00:00Z",
+        "valid_to": null
+      },
+      "evidential": {
+        "source": "quotative",
+        "access": "read",
+        "level": "externally_validated",
+        "independence": "independent",
+        "supports": "background",
+        "sources": [
+          "Lancet 2026 case report"
+        ],
+        "synthetic": false
+      },
+      "deixis": {
+        "speaker": "lab-tech-07",
+        "project": "bioir-spec",
+        "community": "plant-molecular-farming"
+      },
+      "audience": [
+        "human"
+      ],
+      "repair": {
+        "supersedes": null,
+        "reason": "案例实为过渡桥梁，不是终点",
+        "status": "retracted"
+      },
+      "polarity": "negate",
+      "quantifier": "existential",
+      "epistemic_state": "known",
+      "provenance": {
+        "sources": [
+          "Lancet 2026 case report"
+        ],
+        "sha256": "53593cbb9656d026e56949cfc4963d1805cd38d395497a985419df16ef5146c1",
+        "created_at": "2026-12-24T00:00:00Z",
+        "license": "CC_BY"
+      }
+    },
+    "note": "更正体必须指向被替代话语",
+    "violates": "R"
+  },
+  {
+    "id": "t1-valid-inverted",
+    "expect": "invalid",
+    "instance": {
+      "irVersion": "0.3.0",
+      "utterance_id": "urn:bioir:u:claim-osrhsa-001",
+      "register": "claim",
+      "illocution": "assert",
+      "subject": {
+        "namespace": "ncbi_gene",
+        "provider_id": "4333998",
+        "taxon_id": "NCBITaxon:4530",
+        "symbol": "ALB",
+        "assembly": "IRGSP-1.0"
+      },
+      "predicate": {
+        "text": "OsrHSA 已获 NMPA 批准，用于肝硬化低白蛋白血症",
+        "scope": "mainland China, 2025-07"
+      },
+      "tense": {
+        "as_of": "2026-12-24T00:00:00Z",
+        "observation_time": "2025-07-18T00:00:00Z",
+        "event_time": "2025-07-18T00:00:00Z",
+        "valid_from": "2026-12-24T00:00:00Z",
+        "valid_to": "2026-01-01T00:00:00Z"
+      },
+      "evidential": {
+        "source": "reported",
+        "access": "read",
+        "level": "externally_validated",
+        "independence": "independent",
+        "supports": "claim",
+        "sources": [
+          "NMPA approval record S20250039",
+          "Gut 2025;74(9):1476-1485"
+        ],
+        "synthetic": false
+      },
+      "commitment": {
+        "strength": 0.8,
+        "basis": "external",
+        "stake": "regulatory citation"
+      },
+      "deixis": {
+        "speaker": "lab-tech-07",
+        "project": "bioir-spec",
+        "community": "plant-molecular-farming"
+      },
+      "audience": [
+        "human",
+        "machine"
+      ],
+      "repair": {
+        "supersedes": null,
+        "reason": "initial claim",
+        "status": "open"
+      },
+      "polarity": "affirm",
+      "quantifier": "existential",
+      "epistemic_state": "known",
+      "provenance": {
+        "sources": [
+          "NMPA approval record S20250039",
+          "Gut 2025;74(9):1476-1485"
+        ],
+        "sha256": "53593cbb9656d026e56949cfc4963d1805cd38d395497a985419df16ef5146c1",
+        "created_at": "2026-12-24T00:00:00Z",
+        "license": "CC_BY"
+      }
+    },
+    "note": "有效期倒置",
+    "violates": "T"
+  },
+  {
+    "id": "t2-observe-after-asof",
+    "expect": "invalid",
+    "instance": {
+      "irVersion": "0.3.0",
+      "utterance_id": "urn:bioir:u:claim-osrhsa-001",
+      "register": "claim",
+      "illocution": "assert",
+      "subject": {
+        "namespace": "ncbi_gene",
+        "provider_id": "4333998",
+        "taxon_id": "NCBITaxon:4530",
+        "symbol": "ALB",
+        "assembly": "IRGSP-1.0"
+      },
+      "predicate": {
+        "text": "OsrHSA 已获 NMPA 批准，用于肝硬化低白蛋白血症",
+        "scope": "mainland China, 2025-07"
+      },
+      "tense": {
+        "as_of": "2026-12-24T00:00:00Z",
+        "observation_time": "2026-12-25T00:00:00Z",
+        "event_time": "2025-07-18T00:00:00Z",
+        "valid_from": "2025-07-18T00:00:00Z",
+        "valid_to": null
+      },
+      "evidential": {
+        "source": "reported",
+        "access": "read",
+        "level": "externally_validated",
+        "independence": "independent",
+        "supports": "claim",
+        "sources": [
+          "NMPA approval record S20250039",
+          "Gut 2025;74(9):1476-1485"
+        ],
+        "synthetic": false
+      },
+      "commitment": {
+        "strength": 0.8,
+        "basis": "external",
+        "stake": "regulatory citation"
+      },
+      "deixis": {
+        "speaker": "lab-tech-07",
+        "project": "bioir-spec",
+        "community": "plant-molecular-farming"
+      },
+      "audience": [
+        "human",
+        "machine"
+      ],
+      "repair": {
+        "supersedes": null,
+        "reason": "initial claim",
+        "status": "open"
+      },
+      "polarity": "affirm",
+      "quantifier": "existential",
+      "epistemic_state": "known",
+      "provenance": {
+        "sources": [
+          "NMPA approval record S20250039",
+          "Gut 2025;74(9):1476-1485"
+        ],
+        "sha256": "53593cbb9656d026e56949cfc4963d1805cd38d395497a985419df16ef5146c1",
+        "created_at": "2026-12-24T00:00:00Z",
+        "license": "CC_BY"
+      }
+    },
+    "note": "观察不能晚于说话",
+    "violates": "T"
+  },
+  {
+    "id": "t3-missing-asof",
+    "expect": "invalid",
+    "instance": {
+      "irVersion": "0.3.0",
+      "utterance_id": "urn:bioir:u:claim-osrhsa-001",
+      "register": "claim",
+      "illocution": "assert",
+      "subject": {
+        "namespace": "ncbi_gene",
+        "provider_id": "4333998",
+        "taxon_id": "NCBITaxon:4530",
+        "symbol": "ALB",
+        "assembly": "IRGSP-1.0"
+      },
+      "predicate": {
+        "text": "OsrHSA 已获 NMPA 批准，用于肝硬化低白蛋白血症",
+        "scope": "mainland China, 2025-07"
+      },
+      "tense": {
+        "observation_time": "2025-07-18T00:00:00Z",
+        "event_time": "2025-07-18T00:00:00Z",
+        "valid_from": "2025-07-18T00:00:00Z",
+        "valid_to": null
+      },
+      "evidential": {
+        "source": "reported",
+        "access": "read",
+        "level": "externally_validated",
+        "independence": "independent",
+        "supports": "claim",
+        "sources": [
+          "NMPA approval record S20250039",
+          "Gut 2025;74(9):1476-1485"
+        ],
+        "synthetic": false
+      },
+      "commitment": {
+        "strength": 0.8,
+        "basis": "external",
+        "stake": "regulatory citation"
+      },
+      "deixis": {
+        "speaker": "lab-tech-07",
+        "project": "bioir-spec",
+        "community": "plant-molecular-farming"
+      },
+      "audience": [
+        "human",
+        "machine"
+      ],
+      "repair": {
+        "supersedes": null,
+        "reason": "initial claim",
+        "status": "open"
+      },
+      "polarity": "affirm",
+      "quantifier": "existential",
+      "epistemic_state": "known",
+      "provenance": {
+        "sources": [
+          "NMPA approval record S20250039",
+          "Gut 2025;74(9):1476-1485"
+        ],
+        "sha256": "53593cbb9656d026e56949cfc4963d1805cd38d395497a985419df16ef5146c1",
+        "created_at": "2026-12-24T00:00:00Z",
+        "license": "CC_BY"
+      }
+    },
+    "note": "缺 as_of",
+    "violates": "T"
+  },
+  {
+    "id": "t4-bad-calendar",
+    "expect": "invalid",
+    "instance": {
+      "irVersion": "0.3.0",
+      "utterance_id": "urn:bioir:u:claim-osrhsa-001",
+      "register": "claim",
+      "illocution": "assert",
+      "subject": {
+        "namespace": "ncbi_gene",
+        "provider_id": "4333998",
+        "taxon_id": "NCBITaxon:4530",
+        "symbol": "ALB",
+        "assembly": "IRGSP-1.0"
+      },
+      "predicate": {
+        "text": "OsrHSA 已获 NMPA 批准，用于肝硬化低白蛋白血症",
+        "scope": "mainland China, 2025-07"
+      },
+      "tense": {
+        "as_of": "2026-13-45T00:00:00Z",
+        "observation_time": "2025-07-18T00:00:00Z",
+        "event_time": "2025-07-18T00:00:00Z",
+        "valid_from": "2025-07-18T00:00:00Z",
+        "valid_to": null
+      },
+      "evidential": {
+        "source": "reported",
+        "access": "read",
+        "level": "externally_validated",
+        "independence": "independent",
+        "supports": "claim",
+        "sources": [
+          "NMPA approval record S20250039",
+          "Gut 2025;74(9):1476-1485"
+        ],
+        "synthetic": false
+      },
+      "commitment": {
+        "strength": 0.8,
+        "basis": "external",
+        "stake": "regulatory citation"
+      },
+      "deixis": {
+        "speaker": "lab-tech-07",
+        "project": "bioir-spec",
+        "community": "plant-molecular-farming"
+      },
+      "audience": [
+        "human",
+        "machine"
+      ],
+      "repair": {
+        "supersedes": null,
+        "reason": "initial claim",
+        "status": "open"
+      },
+      "polarity": "affirm",
+      "quantifier": "existential",
+      "epistemic_state": "known",
+      "provenance": {
+        "sources": [
+          "NMPA approval record S20250039",
+          "Gut 2025;74(9):1476-1485"
+        ],
+        "sha256": "53593cbb9656d026e56949cfc4963d1805cd38d395497a985419df16ef5146c1",
+        "created_at": "2026-12-24T00:00:00Z",
+        "license": "CC_BY"
+      }
+    },
+    "note": "日历非法的 as_of",
+    "violates": "T"
+  },
+  {
+    "id": "e1-synthetic-external",
+    "expect": "invalid",
+    "instance": {
+      "irVersion": "0.3.0",
+      "utterance_id": "urn:bioir:u:claim-osrhsa-001",
+      "register": "claim",
+      "illocution": "assert",
+      "subject": {
+        "namespace": "ncbi_gene",
+        "provider_id": "4333998",
+        "taxon_id": "NCBITaxon:4530",
+        "symbol": "ALB",
+        "assembly": "IRGSP-1.0"
+      },
+      "predicate": {
+        "text": "OsrHSA 已获 NMPA 批准，用于肝硬化低白蛋白血症",
+        "scope": "mainland China, 2025-07"
+      },
+      "tense": {
+        "as_of": "2026-12-24T00:00:00Z",
+        "observation_time": "2025-07-18T00:00:00Z",
+        "event_time": "2025-07-18T00:00:00Z",
+        "valid_from": "2025-07-18T00:00:00Z",
+        "valid_to": null
+      },
+      "evidential": {
+        "source": "reported",
+        "access": "read",
+        "level": "externally_validated",
+        "independence": "independent",
+        "supports": "claim",
+        "sources": [
+          "NMPA approval record S20250039",
+          "Gut 2025;74(9):1476-1485"
+        ],
+        "synthetic": true
+      },
+      "commitment": {
+        "strength": 0.8,
+        "basis": "external",
+        "stake": "regulatory citation"
+      },
+      "deixis": {
+        "speaker": "lab-tech-07",
+        "project": "bioir-spec",
+        "community": "plant-molecular-farming"
+      },
+      "audience": [
+        "human",
+        "machine"
+      ],
+      "repair": {
+        "supersedes": null,
+        "reason": "initial claim",
+        "status": "open"
+      },
+      "polarity": "affirm",
+      "quantifier": "existential",
+      "epistemic_state": "known",
+      "provenance": {
+        "sources": [
+          "NMPA approval record S20250039",
+          "Gut 2025;74(9):1476-1485"
+        ],
+        "sha256": "53593cbb9656d026e56949cfc4963d1805cd38d395497a985419df16ef5146c1",
+        "created_at": "2026-12-24T00:00:00Z",
+        "license": "CC_BY"
+      }
+    },
+    "note": "合成证据不得声称外部验证",
+    "violates": "E"
+  },
+  {
+    "id": "k1-unknown-high-commitment",
+    "expect": "invalid",
+    "instance": {
+      "irVersion": "0.3.0",
+      "utterance_id": "urn:bioir:u:claim-osrhsa-001",
+      "register": "claim",
+      "illocution": "assert",
+      "subject": {
+        "namespace": "ncbi_gene",
+        "provider_id": "4333998",
+        "taxon_id": "NCBITaxon:4530",
+        "symbol": "ALB",
+        "assembly": "IRGSP-1.0"
+      },
+      "predicate": {
+        "text": "OsrHSA 已获 NMPA 批准，用于肝硬化低白蛋白血症",
+        "scope": "mainland China, 2025-07"
+      },
+      "tense": {
+        "as_of": "2026-12-24T00:00:00Z",
+        "observation_time": "2025-07-18T00:00:00Z",
+        "event_time": "2025-07-18T00:00:00Z",
+        "valid_from": "2025-07-18T00:00:00Z",
+        "valid_to": null
+      },
+      "evidential": {
+        "source": "reported",
+        "access": "read",
+        "level": "externally_validated",
+        "independence": "independent",
+        "supports": "claim",
+        "sources": [
+          "NMPA approval record S20250039",
+          "Gut 2025;74(9):1476-1485"
+        ],
+        "synthetic": false
+      },
+      "commitment": {
+        "strength": 0.9,
+        "basis": "external",
+        "stake": "regulatory citation"
+      },
+      "deixis": {
+        "speaker": "lab-tech-07",
+        "project": "bioir-spec",
+        "community": "plant-molecular-farming"
+      },
+      "audience": [
+        "human",
+        "machine"
+      ],
+      "repair": {
+        "supersedes": null,
+        "reason": "initial claim",
+        "status": "open"
+      },
+      "polarity": "affirm",
+      "quantifier": "existential",
+      "epistemic_state": "unknown",
+      "provenance": {
+        "sources": [
+          "NMPA approval record S20250039",
+          "Gut 2025;74(9):1476-1485"
+        ],
+        "sha256": "53593cbb9656d026e56949cfc4963d1805cd38d395497a985419df16ef5146c1",
+        "created_at": "2026-12-24T00:00:00Z",
+        "license": "CC_BY"
+      }
+    },
+    "note": "不知道就不能高承诺",
+    "violates": "C"
+  },
+  {
+    "id": "p1-retract-no-supersedes",
+    "expect": "invalid",
+    "instance": {
+      "irVersion": "0.3.0",
+      "utterance_id": "urn:bioir:u:cor-pig-001",
+      "register": "correction",
+      "illocution": "retract",
+      "subject": {
+        "namespace": "doi",
+        "provider_id": "10.1016/j.lancet.2026.09.001"
+      },
+      "predicate": {
+        "text": "撤回『猪肾已实现终点式移植』这一说法",
+        "scope": "pig kidney case"
+      },
+      "tense": {
+        "as_of": "2026-12-24T00:00:00Z",
+        "observation_time": "2026-09-30T00:00:00Z",
+        "event_time": "2026-09-30T00:00:00Z",
+        "valid_from": "2026-09-30T00:00:00Z",
+        "valid_to": null
+      },
+      "evidential": {
+        "source": "quotative",
+        "access": "read",
+        "level": "externally_validated",
+        "independence": "independent",
+        "supports": "background",
+        "sources": [
+          "Lancet 2026 case report"
+        ],
+        "synthetic": false
+      },
+      "deixis": {
+        "speaker": "lab-tech-07",
+        "project": "bioir-spec",
+        "community": "plant-molecular-farming"
+      },
+      "audience": [
+        "human"
+      ],
+      "repair": {
+        "supersedes": null,
+        "reason": "案例实为过渡桥梁，不是终点",
+        "status": "open"
+      },
+      "polarity": "negate",
+      "quantifier": "existential",
+      "epistemic_state": "known",
+      "provenance": {
+        "sources": [
+          "Lancet 2026 case report"
+        ],
+        "sha256": "53593cbb9656d026e56949cfc4963d1805cd38d395497a985419df16ef5146c1",
+        "created_at": "2026-12-24T00:00:00Z",
+        "license": "CC_BY"
+      }
+    },
+    "note": "撤销必须指向别人",
+    "violates": "P"
+  },
+  {
+    "id": "b1-unknown-field",
+    "expect": "invalid",
+    "instance": {
+      "irVersion": "0.3.0",
+      "utterance_id": "urn:bioir:u:claim-osrhsa-001",
+      "register": "claim",
+      "illocution": "assert",
+      "subject": {
+        "namespace": "ncbi_gene",
+        "provider_id": "4333998",
+        "taxon_id": "NCBITaxon:4530",
+        "symbol": "ALB",
+        "assembly": "IRGSP-1.0"
+      },
+      "predicate": {
+        "text": "OsrHSA 已获 NMPA 批准，用于肝硬化低白蛋白血症",
+        "scope": "mainland China, 2025-07"
+      },
+      "tense": {
+        "as_of": "2026-12-24T00:00:00Z",
+        "observation_time": "2025-07-18T00:00:00Z",
+        "event_time": "2025-07-18T00:00:00Z",
+        "valid_from": "2025-07-18T00:00:00Z",
+        "valid_to": null
+      },
+      "evidential": {
+        "source": "reported",
+        "access": "read",
+        "level": "externally_validated",
+        "independence": "independent",
+        "supports": "claim",
+        "sources": [
+          "NMPA approval record S20250039",
+          "Gut 2025;74(9):1476-1485"
+        ],
+        "synthetic": false
+      },
+      "commitment": {
+        "strength": 0.8,
+        "basis": "external",
+        "stake": "regulatory citation"
+      },
+      "deixis": {
+        "speaker": "lab-tech-07",
+        "project": "bioir-spec",
+        "community": "plant-molecular-farming"
+      },
+      "audience": [
+        "human",
+        "machine"
+      ],
+      "repair": {
+        "supersedes": null,
+        "reason": "initial claim",
+        "status": "open"
+      },
+      "polarity": "affirm",
+      "quantifier": "existential",
+      "epistemic_state": "known",
+      "provenance": {
+        "sources": [
+          "NMPA approval record S20250039",
+          "Gut 2025;74(9):1476-1485"
+        ],
+        "sha256": "53593cbb9656d026e56949cfc4963d1805cd38d395497a985419df16ef5146c1",
+        "created_at": "2026-12-24T00:00:00Z",
+        "license": "CC_BY"
+      },
+      "made_up_field": 1
+    },
+    "note": "未知字段",
+    "violates": "B"
+  }
+]
