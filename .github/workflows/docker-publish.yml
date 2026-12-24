@@ -18,18 +18,18 @@ jobs:
       - uses: docker/login-action@v3
         with:
           registry: ghcr.io
-          username: ${ github.actor }
-          password: ${ secrets.GITHUB_TOKEN }
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
       - uses: docker/metadata-action@v5
         id: meta
         with:
           images: ghcr.io/yimenglaoshi/bioir-spec
           labels: |
             org.opencontainers.image.source=https://github.com/YIMENGLAOSHI/bioir-spec
-            org.opencontainers.image.description=BioIR cross-species gene representation contract checker v0.2+v0.3
+            org.opencontainers.image.description=BioIR cross-species gene representation contract checker
       - uses: docker/build-push-action@v6
         with:
           context: .
           push: true
-          tags: ghcr.io/yimenglaoshi/bioir-spec:latest,ghcr.io/yimenglaoshi/bioir-spec:{{sha}}
+          tags: ghcr.io/yimenglaoshi/bioir-spec:latest,ghcr.io/yimenglaoshi/bioir-spec:${{ github.sha }}
           labels: ${{ steps.meta.outputs.labels }}
