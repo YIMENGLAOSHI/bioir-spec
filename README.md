@@ -1,5 +1,7 @@
 # bioir-spec — BioIR 跨物种基因通用表示契约（v0.1 → v0.2 加固）
 
+> 🏠 [账户主页](https://github.com/YIMENGLAOSHI) ｜ 🗂 [全目录 garden-index](https://github.com/YIMENGLAOSHI/garden-index) ｜ 📜 [运营登记 garden-registry](https://github.com/YIMENGLAOSHI/garden-registry)
+
 状态：**契约草案，未经任何生物学实验验证**。本仓只有 schema、零依赖校验器与黄金向量；
 没有模型、没有数据、没有实验结论。
 
